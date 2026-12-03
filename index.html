@@ -31,6 +31,12 @@ html,body{margin:0;background:#2b2b2f}
 .zk-card span{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,#000c);font-weight:bold}
 .zk-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .zk-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 25%;border-radius:6px;display:block;background:#111}
+.zk-anime{display:flex;gap:28px;align-items:center;background:#3a3a3f;border:1px solid #4a4a50;border-radius:8px;padding:20px;transition:border-color .2s}
+.zk-anime:hover{border-color:#e0457b}
+.zk-anime img{width:200px;max-width:40%;background:#fff;border-radius:6px;display:block}
+.zk-anime h3{margin:0 0 8px;font-size:20px}
+.zk-anime p{margin:0 0 12px;color:#ccc;line-height:1.7}
+.zk-more{color:#e0457b;font-weight:bold}
 .zk-about{display:flex;gap:32px;align-items:center}
 .zk-about img{width:220px;max-width:40%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
 .zk-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -45,14 +51,14 @@ html,body{margin:0;background:#2b2b2f}
 .zk-cols a{display:block;color:#aaa;font-size:14px;line-height:2}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
-@media(max-width:700px){.zk-slide{width:85vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about{flex-direction:column}.zk-about img{max-width:60%}}
+@media(max-width:700px){.zk-slide{width:85vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
 </style>
 </head>
 <body>
 <div class="zk" id="zk-top">
 <header class="zk-head">
   <a class="zk-logo" href="#zk-top">やくたたずざき</a>
-  <nav class="zk-nav"><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#about">自己紹介</a><a href="#plans">お仕事</a><a href="#sns">SNS</a></nav>
+  <nav class="zk-nav"><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#anime">アニメーション</a><a href="#about">自己紹介</a><a href="#plans">お仕事</a><a href="#sns">SNS</a></nav>
   <a class="zk-cta" href="#plans">お仕事を依頼する</a>
 </header>
 
@@ -60,7 +66,7 @@ html,body{margin:0;background:#2b2b2f}
   <a class="zk-slide" href="#about"><img src="a-udekumi.png" alt="やくたたずざき"><span>やくたたずざき</span></a>
   <a class="zk-slide" href="#illust"><img src="desktop.png" alt="イラスト"><span>イラスト</span></a>
   <a class="zk-slide" href="#works"><img src="honoo.png" alt="漫画"><span>漫画</span></a>
-  <a class="zk-slide" href="#sns"><img src="a-supesiumu.png" alt="動画"><span>動画</span></a>
+  <a class="zk-slide" href="#anime"><img src="a-supesiumu.png" alt="アニメーション"><span>アニメーション</span></a>
   <a class="zk-slide" href="#plans"><img src="kakusikanai.png" alt="お仕事受付中"><span>お仕事受付中</span></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
@@ -80,6 +86,13 @@ html,body{margin:0;background:#2b2b2f}
   <img src="as.png" alt="イラスト">
 </div></section>
 
+<section class="zk-sec" id="anime"><h2>アニメーション</h2>
+  <a class="zk-anime" href="anime-method/">
+    <img src="anime-method/janken.gif" alt="グー、チョキ、パーと動く手のアニメーション">
+    <div><h3>AIでアニメを作る方法</h3><p>手描きのラフ2枚から、AI（Claude）を使って手が動くアニメーションを作るまでの手順を紹介しています。</p><span class="zk-more">見てみる →</span></div>
+  </a>
+</section>
+
 <section class="zk-sec zk-about" id="about"><img src="tenshi.png" alt="やくたたずざき"><div>
   <h2>自己紹介</h2>
   <p>漫画・アニメ・イラスト、そしてWebサイト制作をするクリエイター「やくたたずざき」です。シュールなギャグ漫画を中心に、YouTubeやInstagramでも発信しています。</p>
@@ -96,7 +109,7 @@ html,body{margin:0;background:#2b2b2f}
 
 <footer class="zk-foot">
   <div class="zk-cols">
-    <div><h4>作品</h4><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#sns">動画</a></div>
+    <div><h4>作品</h4><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#anime">アニメーション</a></div>
     <div><h4>ご依頼</h4><a href="#plans">お仕事について</a><a href="お問い合わせフォームのURL">お問い合わせ</a></div>
     <div><h4>サイトについて</h4><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a></div>
   </div>

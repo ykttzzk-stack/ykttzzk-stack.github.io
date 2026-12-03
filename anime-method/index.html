@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIでアニメを作る方法｜やくたたずざき</title>
+<meta name="description" content="手描きのラフ2枚から、AI（Claude）を使ってアニメーションを作るまでの手順を紹介します。">
+<style>
+  :root {
+    --bg: #2b2b2f;
+    --panel: #3a3a3f;
+    --text: #eee;
+    --muted: #aaa;
+    --accent: #e0457b;
+    --line: #444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.8;
+  }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+  .studio { font-size: 22px; font-weight: bold; color: var(--text); text-decoration: none; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  h1 {
+    border-left: 6px solid var(--accent); padding-left: 12px;
+    font-size: clamp(26px, 5vw, 38px);
+    margin: 48px 0 8px;
+    letter-spacing: .05em;
+  }
+  .lead { color: var(--muted); margin: 0 0 40px; }
+  section { border-top: 1px solid var(--line); padding: 36px 0; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  h2 .no { color: var(--accent); font-family: monospace; margin-right: 10px; }
+  p { margin: 0 0 16px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  figure { margin: 0; flex: 1 1 260px; }
+  figure img { width: 100%; display: block; background: #fff; border-radius: 6px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .arrow { color: var(--accent); font-size: 28px; flex: 0 0 auto; }
+  .hero figure { max-width: 340px; margin: 0 auto; }
+  .note {
+    background: var(--panel); border-left: 3px solid var(--accent);
+    padding: 16px 20px; border-radius: 4px; font-size: 15px;
+  }
+  .note strong { color: var(--accent); }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 13px; color: var(--muted); }
+  .small figure { flex: 0 1 220px; }
+  footer { color: var(--muted); font-size: 13px; padding: 40px 20px 60px; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) { .arrow { flex-basis: 100%; text-align: center; transform: rotate(90deg); } }
+</style>
+</head>
+<body>
+<header>
+  <a class="studio" href="../">やくたたずざき</a>
+  <a class="back" href="../#anime">← 戻る</a>
+</header>
+
+<main>
+  <h1>AIでアニメを作る方法</h1>
+  <p class="lead">ラフを2枚描くだけで、手が動くアニメになるまで。<br>こんな風にAIを使っています。</p>
+
+  <section class="hero">
+    <figure>
+      <img src="janken.gif" alt="グー、チョキ、パーと手が動くアニメーション" width="400" height="720">
+      <figcaption>完成したアニメーション（グー → チョキ → パー）</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span class="no">01</span>ラフを描く</h2>
+    <p>まずは自分で、グーとパーの2枚をざっと描きます。きれいに描く必要はありません。形と向きが分かれば十分です。</p>
+    <div class="row">
+      <figure><img src="rough-gu.png" alt="グーのラフ" width="420" height="540"><figcaption>ラフ①　グー</figcaption></figure>
+      <div class="arrow">→</div>
+      <figure><img src="rough-pa.png" alt="パーのラフ" width="420" height="540"><figcaption>ラフ②　パー</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>AIに「手」として組み立ててもらう</h2>
+    <p>ラフをAIに渡して、手のひら・指・親指を関節つきのパーツとして組み直してもらいます。指を関節ごとに曲げられるので、グーからパーへ、指がちゃんと伸びていく動きになります。</p>
+    <div class="row hero">
+      <figure><img src="hand.gif" alt="グーとパーを繰り返す手のアニメーション" width="400" height="720"><figcaption>ラフ2枚から作ったグー ⇔ パー</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>見て、注文をつける</h2>
+    <p>できあがったものを見て、気になるところを言葉で伝えます。今回は「親指の動きがきもい」と伝えて直してもらい、「チョキも作って」とポーズを追加しました。描き直さずに、言葉だけで動きを足していけるのが便利なところです。</p>
+    <div class="note">
+      <strong>失敗例：</strong>最初は、2枚の絵の中間をそのまま補完してもらいました。でも結果は、指が伸びるのではなく、グーが消えてパーが浮かび上がるだけ。アニメというより、スライドのフェードでした。形が大きく変わる動きは、絵を混ぜるのではなく、骨組みから動かす必要があります。
+    </div>
+    <div class="row small" style="margin-top:16px">
+      <figure><img src="fade.gif" alt="うまくいかなかったフェード風の補完" width="284" height="391"><figcaption>失敗例：ただのフェードになった補完</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span>使っているAI</h2>
+    <p>使っているのは、Anthropic社のAI「Claude（クロード）」のOpusというモデルです。絵を描くAIではなく、会話しながらプログラムを書いて、そのプログラムで絵を動かしてもらっています。</p>
+    <div class="tools">
+      <span class="tag">Claude Opus</span>
+      <span class="tag">ラフ：デジタル手描き</span>
+      <span class="tag">出力：GIF</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © やくたたずざき
+</footer>
+</body>
+</html>
