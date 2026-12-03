@@ -24,12 +24,11 @@ html,body{margin:0;background:#2b2b2f}
 .zk-slide span{position:absolute;left:5%;bottom:8%;font-size:clamp(20px,3.5vw,40px);font-weight:bold;color:#fff;text-shadow:0 0 10px #000}
 .zk-layer{background:linear-gradient(#96c8ff,#ffffff);container-type:inline-size}
 .zk-layer .ly-sub{position:absolute;left:19%;top:57%;font-size:2.3cqw;letter-spacing:.18em;font-weight:600;color:#222;text-shadow:0 0 6px #fff,0 0 2px #fff;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.zk-layer:hover .ly-sub{transform:translate(-3.3cqw,-1.7cqw)}
+.zk-illust:hover .ly-ttl,.zk-illust:hover .ly-sub{transform:translate(-3cqw,-2cqw)}
 .zk-layer .ly{position:absolute;inset:0;object-position:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .zk-layer:hover .ly-l{transform:translateX(-4%) scale(1.03)}
 .zk-layer:hover .ly-r{transform:translateX(4%)}
 .zk-layer:hover .ly-girl{transform:translate(2%,1.5%) scale(1.02)}
-.zk-layer:hover .ly-moji{transform:translate(-2%,-3%) scale(1.04)}
 @media(prefers-reduced-motion:reduce){.zk-layer .ly,.zk-layer .ly-sub,.zk-layer .ly-logo,.zk-layer .ly-ttl{transition:none}}
 .zk-prof{background:#150b28}
 .zk-prof .ly-logo{position:absolute;left:4%;top:71%;width:38%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 .6cqw #000a)}
@@ -38,6 +37,8 @@ html,body{margin:0;background:#2b2b2f}
 .zk-prof:hover .ly-me{transform:translateX(-3%) scale(1.02)}
 .zk-prof:hover .ly-logo,.zk-prof:hover .ly-sub-prof{transform:translate(-1.5cqw,1cqw)}
 .zk-layer .ly-ttl{position:absolute;font-family:"Noto Sans JP","Noto Sans KR","Noto Sans SC",sans-serif;font-weight:900;line-height:1.05;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.zk-illust .ly-ttl{left:17.5%;top:24%;font-size:13cqw;color:#111;text-shadow:0 0 1cqw #fff8}
+html[lang=en] .zk-illust .ly-ttl{font-size:6.6cqw;top:36%}
 .zk-manga{background:#150b28}.zk-ani{background:#150b28}.zk-work{background:#aeada8}
 .zk-manga .ly-ttl,.zk-ani .ly-ttl{color:#fff;text-shadow:0 0 1.2cqw #000c}
 .zk-manga .ly-sub,.zk-ani .ly-sub{color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
@@ -112,7 +113,7 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
-  <a class="zk-slide zk-layer" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><img class="ly ly-moji" src="illust-banner/moji.webp" alt="イラスト"><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
+  <a class="zk-slide zk-layer zk-illust" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><div class="ly-ttl" data-i18n="b_illust">イラスト</div><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
   <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="漫画"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_manga">漫画</div><div class="ly-sub">Original Manga</div></a>
   <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメーション"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_anime">アニメーション</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
   <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><div class="ly-sub">Request &amp; Commission</div></a>
@@ -217,6 +218,7 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
     sns:{en:"SNS",zh:"社交媒体",ko:"SNS"},
     cta:{en:"Request a Commission",zh:"委托创作",ko:"작업 의뢰하기"},
     b_manga:{en:"Manga",zh:"漫画",ko:"만화"},
+    b_illust:{en:"Illustration",zh:"插画",ko:"일러스트"},
     b_anime:{en:"Animation",zh:"动画",ko:"애니메이션"},
     b_work:{en:"Open for<br>Requests",zh:"接受<br>委托",ko:"의뢰<br>접수 중"},
     ai_h:{en:"How I Make Animation with AI",zh:"用AI制作动画的方法",ko:"AI로 애니메이션을 만드는 방법"},
