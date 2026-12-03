@@ -95,6 +95,7 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
 @media(max-width:700px){.zk-slide{width:85vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -254,6 +255,14 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
   for(var j=0;j<radios.length;j++)radios[j].addEventListener('change',function(){setLang(this.value);});
   var saved=null; try{saved=localStorage.getItem('zk-lang');}catch(e){}
   if(saved&&saved!=='ja')setLang(saved);
+})();
+</script>
+<script>
+(function(){
+  /* 絵の保存を防ぐ：画像の右クリックメニュー・ドラッグ・長押しを無効化 */
+  function isImg(t){return t&&t.closest&&t.closest('img,.zk-slide,.zk-gallery,.zk-card,.zk-anime');}
+  document.addEventListener('contextmenu',function(e){if(isImg(e.target))e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
 })();
 </script>
 </body>

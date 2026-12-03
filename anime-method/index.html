@@ -54,6 +54,7 @@
   .small figure { flex: 0 1 220px; }
   footer { color: var(--muted); font-size: 13px; padding: 40px 20px 60px; border-top: 1px solid var(--line); }
   @media (max-width: 600px) { .arrow { flex-basis: 100%; text-align: center; transform: rotate(90deg); } }
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -116,5 +117,13 @@
 <footer>
   © やくたたずざき
 </footer>
+<script>
+(function(){
+  /* 絵の保存を防ぐ：画像の右クリックメニュー・ドラッグ・長押しを無効化 */
+  function isImg(t){return t&&t.closest&&t.closest('img,.zk-slide,.zk-gallery,.zk-card,.zk-anime');}
+  document.addEventListener('contextmenu',function(e){if(isImg(e.target))e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
 </body>
 </html>
