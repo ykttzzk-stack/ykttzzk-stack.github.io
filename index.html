@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>やくたたずざき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;text=%E6%BC%AB%E7%94%BB%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%8A%E4%BB%95%E4%BA%8B%E5%8F%97%E4%BB%98%E4%B8%AD&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#2b2b2f}
 .zk{background:#2b2b2f;color:#eee;font-family:sans-serif;margin:0}
@@ -28,13 +30,28 @@ html,body{margin:0;background:#2b2b2f}
 .zk-layer:hover .ly-r{transform:translateX(4%)}
 .zk-layer:hover .ly-girl{transform:translate(2%,1.5%) scale(1.02)}
 .zk-layer:hover .ly-moji{transform:translate(-2%,-3%) scale(1.04)}
-@media(prefers-reduced-motion:reduce){.zk-layer .ly,.zk-layer .ly-sub,.zk-layer .ly-logo{transition:none}}
+@media(prefers-reduced-motion:reduce){.zk-layer .ly,.zk-layer .ly-sub,.zk-layer .ly-logo,.zk-layer .ly-ttl{transition:none}}
 .zk-prof{background:#150b28}
 .zk-prof .ly-logo{position:absolute;left:4%;top:71%;width:38%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 .6cqw #000a)}
 .zk-prof .ly-sub-prof{left:4.6%;top:88.5%;color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
 .zk-prof:hover .ly-bg{transform:translateX(3%) scale(1.05)}
 .zk-prof:hover .ly-me{transform:translateX(-3%) scale(1.02)}
 .zk-prof:hover .ly-logo,.zk-prof:hover .ly-sub-prof{transform:translate(-1.5cqw,1cqw)}
+.zk-layer .ly-ttl{position:absolute;font-family:"Noto Sans JP",sans-serif;font-weight:900;line-height:1.05;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.zk-manga{background:#150b28}.zk-ani{background:#150b28}.zk-work{background:#aeada8}
+.zk-manga .ly-ttl,.zk-ani .ly-ttl{color:#fff;text-shadow:0 0 1.2cqw #000c}
+.zk-manga .ly-sub,.zk-ani .ly-sub{color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
+.zk-manga .ly-ttl{left:7%;top:30%;font-size:14cqw}.zk-manga .ly-sub{left:7.6%;top:62%}
+.zk-ani .ly-ttl{right:4%;top:62%;font-size:7.4cqw}.zk-ani .ly-sub{right:4.4%;left:auto;top:83%}
+.zk-work .ly-ttl{left:4%;top:9%;font-size:8.4cqw;color:#111}.zk-work .ly-sub{left:4.4%;top:43%}
+.zk-manga:hover .ly-c{transform:translateX(4%) scale(1.03)}
+.zk-manga:hover .ly-ghost{transform:translateX(-4%) scale(1.04)}
+.zk-manga:hover .ly-ttl,.zk-manga:hover .ly-sub{transform:translate(-2cqw,-1.5cqw)}
+.zk-ani:hover .ly-bg{transform:translateX(3%) scale(1.05)}
+.zk-ani:hover .ly-c{transform:translateX(-4%) scale(1.03)}
+.zk-ani:hover .ly-ttl,.zk-ani:hover .ly-sub{transform:translate(1.5cqw,1cqw)}
+.zk-work:hover .ly-c{transform:translateY(2%) scale(1.05)}
+.zk-work:hover .ly-ttl,.zk-work:hover .ly-sub{transform:translate(-1.5cqw,-1.5cqw)}
 .zk-dots{display:flex;justify-content:center;gap:12px;padding:4px 0 8px}
 .zk-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer}
 .zk-dots button.on{background:#e0457b}
@@ -81,9 +98,9 @@ html,body{margin:0;background:#2b2b2f}
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><img class="ly ly-moji" src="illust-banner/moji.webp" alt="イラスト"><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
-  <a class="zk-slide" href="#works"><img src="honoo.png" alt="漫画"><span>漫画</span></a>
-  <a class="zk-slide" href="#anime"><img src="a-supesiumu.png" alt="アニメーション"><span>アニメーション</span></a>
-  <a class="zk-slide" href="#plans"><img src="kakusikanai.png" alt="お仕事受付中"><span>お仕事受付中</span></a>
+  <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="漫画"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl">漫画</div><div class="ly-sub">Original Manga</div></a>
+  <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメーション"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl">アニメーション</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
+  <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl">お仕事<br>受付中</div><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
 
