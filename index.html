@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>やくたたずざき</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;text=%E6%BC%AB%E7%94%BB%E3%82%A2%E3%83%8B%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%8A%E4%BB%95%E4%BA%8B%E5%8F%97%E4%BB%98%E4%B8%AD&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;family=Noto+Sans+KR:wght@900&amp;family=Noto+Sans+SC:wght@900&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#2b2b2f}
 .zk{background:#2b2b2f;color:#eee;font-family:sans-serif;margin:0}
@@ -37,7 +37,7 @@ html,body{margin:0;background:#2b2b2f}
 .zk-prof:hover .ly-bg{transform:translateX(3%) scale(1.05)}
 .zk-prof:hover .ly-me{transform:translateX(-3%) scale(1.02)}
 .zk-prof:hover .ly-logo,.zk-prof:hover .ly-sub-prof{transform:translate(-1.5cqw,1cqw)}
-.zk-layer .ly-ttl{position:absolute;font-family:"Noto Sans JP",sans-serif;font-weight:900;line-height:1.05;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.zk-layer .ly-ttl{position:absolute;font-family:"Noto Sans JP","Noto Sans KR","Noto Sans SC",sans-serif;font-weight:900;line-height:1.05;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .zk-manga{background:#150b28}.zk-ani{background:#150b28}.zk-work{background:#aeada8}
 .zk-manga .ly-ttl,.zk-ani .ly-ttl{color:#fff;text-shadow:0 0 1.2cqw #000c}
 .zk-manga .ly-sub,.zk-ani .ly-sub{color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
@@ -52,6 +52,15 @@ html,body{margin:0;background:#2b2b2f}
 .zk-ani:hover .ly-ttl,.zk-ani:hover .ly-sub{transform:translate(1.5cqw,1cqw)}
 .zk-work:hover .ly-c{transform:translateY(2%) scale(1.05)}
 .zk-work:hover .ly-ttl,.zk-work:hover .ly-sub{transform:translate(-1.5cqw,-1.5cqw)}
+.zk-lang{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap;padding:8px 4%;background:#1f1f23;font-size:13px;color:#ccc;border-bottom:1px solid #3a3a3f}
+.zk-lang label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.zk-lang input{accent-color:#e0457b;margin:0;cursor:pointer}
+html[lang=en] .zk-manga .ly-ttl{font-size:11cqw}
+html[lang=en] .zk-work .ly-ttl{font-size:5.6cqw}
+html[lang=zh] .zk{font-family:"Noto Sans SC",sans-serif}
+html[lang=ko] .zk{font-family:"Noto Sans KR",sans-serif}
+html[lang=zh] .zk-layer .ly-ttl{font-family:"Noto Sans SC",sans-serif}
+html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-dots{display:flex;justify-content:center;gap:12px;padding:4px 0 8px}
 .zk-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer}
 .zk-dots button.on{background:#e0457b}
@@ -89,27 +98,33 @@ html,body{margin:0;background:#2b2b2f}
 </head>
 <body>
 <div class="zk" id="zk-top">
+<div class="zk-lang" role="radiogroup" aria-label="Language">
+  <label><input type="radio" name="zk-lang" value="ja" checked>日本語</label>
+  <label><input type="radio" name="zk-lang" value="en">English</label>
+  <label><input type="radio" name="zk-lang" value="zh">中文</label>
+  <label><input type="radio" name="zk-lang" value="ko">한국어</label>
+</div>
 <header class="zk-head">
   <a class="zk-logo" href="#zk-top"><img src="logo-white.png" alt="やくたたずざき"></a>
-  <nav class="zk-nav"><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#anime">アニメーション</a><a href="#about">自己紹介</a><a href="#plans">お仕事</a><a href="#sns">SNS</a></nav>
-  <a class="zk-cta" href="#plans">お仕事を依頼する</a>
+  <nav class="zk-nav"><a href="#works" data-i18n="manga">漫画</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメーション</a><a href="#about" data-i18n="about">自己紹介</a><a href="#plans" data-i18n="work">お仕事</a><a href="#sns" data-i18n="sns">SNS</a></nav>
+  <a class="zk-cta" href="#plans" data-i18n="cta">お仕事を依頼する</a>
 </header>
 
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><img class="ly ly-moji" src="illust-banner/moji.webp" alt="イラスト"><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
-  <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="漫画"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl">漫画</div><div class="ly-sub">Original Manga</div></a>
-  <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメーション"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl">アニメーション</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
-  <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl">お仕事<br>受付中</div><div class="ly-sub">Request &amp; Commission</div></a>
+  <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="漫画"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_manga">漫画</div><div class="ly-sub">Original Manga</div></a>
+  <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメーション"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_anime">アニメーション</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
+  <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
 
-<section class="zk-sec" id="works"><h2>漫画</h2><div class="zk-grid">
+<section class="zk-sec" id="works"><h2 data-i18n="manga">漫画</h2><div class="zk-grid">
   <a class="zk-card" href="#works"><img src="nakamura_hyoushi.jpg" alt="陰キャ少女ナカムラ"><span>陰キャ少女ナカムラ</span></a>
   <a class="zk-card" href="#works"><img src="hottoke_hyoushi.png" alt="ほっとけPancake!"><span>ほっとけPancake!</span></a>
 </div></section>
 
-<section class="zk-sec" id="illust"><h2>イラスト</h2><div class="zk-gallery">
+<section class="zk-sec" id="illust"><h2 data-i18n="illust_h">イラスト</h2><div class="zk-gallery">
   <img src="fumikiri.jpg" alt="踏切で振り返る紫髪の女の子">
   <img src="a-udekumi.png" alt="イラスト">
   <img src="desktop.png" alt="イラスト">
@@ -120,32 +135,32 @@ html,body{margin:0;background:#2b2b2f}
   <img src="as.png" alt="イラスト">
 </div></section>
 
-<section class="zk-sec" id="anime"><h2>アニメーション</h2>
+<section class="zk-sec" id="anime"><h2 data-i18n="anime">アニメーション</h2>
   <a class="zk-anime" href="anime-method/">
     <img src="anime-method/janken.gif" alt="グー、チョキ、パーと動く手のアニメーション">
-    <div><h3>AIでアニメを作る方法</h3><p>手描きのラフ2枚から、AI（Claude）を使って手が動くアニメーションを作るまでの手順を紹介しています。</p><span class="zk-more">見てみる →</span></div>
+    <div><h3 data-i18n="ai_h">AIでアニメを作る方法</h3><p data-i18n="ai_p">手描きのラフ2枚から、AI（Claude）を使って手が動くアニメーションを作るまでの手順を紹介しています。</p><span class="zk-more" data-i18n="more">見てみる →</span></div>
   </a>
 </section>
 
 <section class="zk-sec zk-about" id="about"><img src="tenshi.png" alt="やくたたずざき"><div>
-  <h2>自己紹介</h2>
-  <p>漫画・アニメ・イラスト、そしてWebサイト制作をするクリエイター「やくたたずざき」です。シュールなギャグ漫画を中心に、YouTubeやInstagramでも発信しています。</p>
+  <h2 data-i18n="about_h">自己紹介</h2>
+  <p data-i18n="about_p">漫画・アニメ・イラスト、そしてWebサイト制作をするクリエイター「やくたたずざき」です。シュールなギャグ漫画を中心に、YouTubeやInstagramでも発信しています。</p>
 </div></section>
 
-<section class="zk-sec" id="plans"><h2>ご依頼プラン</h2><div class="zk-plans">
-  <div class="zk-plan"><h3>イラスト制作</h3><p>アイコン、立ち絵、挿絵など</p><p class="zk-price">料金：要相談</p><a class="zk-btn" href="お問い合わせフォームのURL">相談する</a></div>
-  <div class="zk-plan"><h3>Webサイト制作</h3><p>個人・小規模事業向けのサイト制作</p><p class="zk-price">料金：要相談</p><a class="zk-btn" href="お問い合わせフォームのURL">相談する</a></div>
+<section class="zk-sec" id="plans"><h2 data-i18n="plans_h">ご依頼プラン</h2><div class="zk-plans">
+  <div class="zk-plan"><h3 data-i18n="p1_h">イラスト制作</h3><p data-i18n="p1_p">アイコン、立ち絵、挿絵など</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn" href="お問い合わせフォームのURL" data-i18n="consult">相談する</a></div>
+  <div class="zk-plan"><h3 data-i18n="p2_h">Webサイト制作</h3><p data-i18n="p2_p">個人・小規模事業向けのサイト制作</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn" href="お問い合わせフォームのURL" data-i18n="consult">相談する</a></div>
 </div></section>
 
-<section class="zk-sec zk-sns" id="sns"><h2>SNS</h2><div>
+<section class="zk-sec zk-sns" id="sns"><h2 data-i18n="sns">SNS</h2><div>
   <a href="https://www.youtube.com/@ykttzzk" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ykttzzk/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/ykttzzk" target="_blank" rel="noopener">X</a>
 </div></section>
 
 <footer class="zk-foot">
   <div class="zk-cols">
-    <div><h4>作品</h4><a href="#works">漫画</a><a href="#illust">イラスト</a><a href="#anime">アニメーション</a></div>
-    <div><h4>ご依頼</h4><a href="#plans">お仕事について</a><a href="お問い合わせフォームのURL">お問い合わせ</a></div>
-    <div><h4>サイトについて</h4><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a></div>
+    <div><h4 data-i18n="f_works">作品</h4><a href="#works" data-i18n="manga">漫画</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメーション</a></div>
+    <div><h4 data-i18n="f_req">ご依頼</h4><a href="#plans" data-i18n="f_about_work">お仕事について</a><a href="お問い合わせフォームのURL" data-i18n="contact">お問い合わせ</a></div>
+    <div><h4 data-i18n="f_site">サイトについて</h4><a href="privacy.html" data-i18n="privacy">プライバシーポリシー</a><a href="tokushoho.html" data-i18n="tokusho">特定商取引法に基づく表記</a></div>
   </div>
   <a class="zk-top" href="#zk-top">▲ TOP</a>
   <p class="zk-copy">© 2026 やくたたずざき</p>
@@ -188,6 +203,55 @@ html,body{margin:0;background:#2b2b2f}
   window.addEventListener('pointercancel',end);
   hero.addEventListener('click',function(e){ if(moved>5){e.preventDefault();e.stopPropagation();} },true);
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var T={
+    manga:{en:"Manga",zh:"漫画",ko:"만화"},
+    illust:{en:"Illustration",zh:"插画",ko:"일러스트"},
+    illust_h:{en:"Illustration",zh:"插画",ko:"일러스트"},
+    anime:{en:"Animation",zh:"动画",ko:"애니메이션"},
+    about:{en:"About",zh:"自我介绍",ko:"자기소개"},
+    work:{en:"Commissions",zh:"委托",ko:"의뢰"},
+    sns:{en:"SNS",zh:"社交媒体",ko:"SNS"},
+    cta:{en:"Request a Commission",zh:"委托创作",ko:"작업 의뢰하기"},
+    b_manga:{en:"Manga",zh:"漫画",ko:"만화"},
+    b_anime:{en:"Animation",zh:"动画",ko:"애니메이션"},
+    b_work:{en:"Open for<br>Requests",zh:"接受<br>委托",ko:"의뢰<br>접수 중"},
+    ai_h:{en:"How I Make Animation with AI",zh:"用AI制作动画的方法",ko:"AI로 애니메이션을 만드는 방법"},
+    ai_p:{en:"A step-by-step look at turning two hand-drawn rough sketches into an animation of a moving hand, using AI (Claude).",zh:"介绍如何从两张手绘草图出发，借助AI（Claude）制作出手部动作动画的全过程。",ko:"손으로 그린 러프 2장으로 AI(Claude)를 활용해 손이 움직이는 애니메이션을 만들기까지의 과정을 소개합니다."},
+    more:{en:"Take a look →",zh:"去看看 →",ko:"보러 가기 →"},
+    about_h:{en:"About Me",zh:"自我介绍",ko:"자기소개"},
+    about_p:{en:"I'm ykttzzk (Yakutatazuzaki), a creator making manga, animation, illustrations, and websites. I mainly draw surreal gag manga, and I also share my work on YouTube and Instagram.",zh:"我是“やくたたずざき”，一名从事漫画、动画、插画以及网站制作的创作者。以超现实搞笑漫画为主，也在YouTube和Instagram上发布作品。",ko:"만화·애니메이션·일러스트, 그리고 웹사이트 제작을 하는 크리에이터 ‘やくたたずざき(야쿠타타즈자키)’입니다. 초현실 개그 만화를 중심으로 YouTube와 Instagram에서도 활동하고 있습니다."},
+    plans_h:{en:"Commission Plans",zh:"委托方案",ko:"의뢰 플랜"},
+    p1_h:{en:"Illustration",zh:"插画创作",ko:"일러스트 제작"},
+    p1_p:{en:"Icons, character art, spot illustrations and more",zh:"头像、立绘、插图等",ko:"아이콘, 캐릭터 일러스트, 삽화 등"},
+    p2_h:{en:"Website Production",zh:"网站制作",ko:"웹사이트 제작"},
+    p2_p:{en:"Websites for individuals and small businesses",zh:"面向个人及小型企业的网站制作",ko:"개인·소규모 사업자를 위한 사이트 제작"},
+    price:{en:"Price: upon request",zh:"费用：面议",ko:"요금: 상담 후 결정"},
+    consult:{en:"Inquire",zh:"咨询",ko:"상담하기"},
+    f_works:{en:"Works",zh:"作品",ko:"작품"},
+    f_req:{en:"Commissions",zh:"委托",ko:"의뢰"},
+    f_about_work:{en:"About Commissions",zh:"关于委托",ko:"의뢰 안내"},
+    contact:{en:"Contact",zh:"联系我们",ko:"문의하기"},
+    f_site:{en:"About This Site",zh:"关于本站",ko:"사이트 정보"},
+    privacy:{en:"Privacy Policy",zh:"隐私政策",ko:"개인정보 처리방침"},
+    tokusho:{en:"Legal Notice (Specified Commercial Transactions Act)",zh:"特定商业交易法相关说明",ko:"특정상거래법에 따른 표기"}
+  };
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n'); if(T[k]&&T[k].ja===undefined)T[k].ja=els[i].innerHTML;}
+  function setLang(l){
+    var all=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<all.length;i++){var t=T[all[i].getAttribute('data-i18n')]; if(t&&t[l]!==undefined)all[i].innerHTML=t[l];}
+    document.documentElement.lang=(l==='zh')?'zh':l;
+    var r=document.querySelectorAll('input[name="zk-lang"]'); for(var j=0;j<r.length;j++)r[j].checked=(r[j].value===l);
+    try{localStorage.setItem('zk-lang',l);}catch(e){}
+  }
+  var radios=document.querySelectorAll('input[name="zk-lang"]');
+  for(var j=0;j<radios.length;j++)radios[j].addEventListener('change',function(){setLang(this.value);});
+  var saved=null; try{saved=localStorage.getItem('zk-lang');}catch(e){}
+  if(saved&&saved!=='ja')setLang(saved);
 })();
 </script>
 </body>
