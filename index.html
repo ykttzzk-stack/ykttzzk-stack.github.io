@@ -28,7 +28,13 @@ html,body{margin:0;background:#2b2b2f}
 .zk-layer:hover .ly-r{transform:translateX(4%)}
 .zk-layer:hover .ly-girl{transform:translate(2%,1.5%) scale(1.02)}
 .zk-layer:hover .ly-moji{transform:translate(-2%,-3%) scale(1.04)}
-@media(prefers-reduced-motion:reduce){.zk-layer .ly,.zk-layer .ly-sub{transition:none}}
+@media(prefers-reduced-motion:reduce){.zk-layer .ly,.zk-layer .ly-sub,.zk-layer .ly-logo{transition:none}}
+.zk-prof{background:#150b28}
+.zk-prof .ly-logo{position:absolute;left:4%;top:71%;width:38%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 .6cqw #000a)}
+.zk-prof .ly-sub-prof{left:4.6%;top:88.5%;color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
+.zk-prof:hover .ly-bg{transform:translateX(3%) scale(1.05)}
+.zk-prof:hover .ly-me{transform:translateX(-3%) scale(1.02)}
+.zk-prof:hover .ly-logo,.zk-prof:hover .ly-sub-prof{transform:translate(-1.5cqw,1cqw)}
 .zk-dots{display:flex;justify-content:center;gap:12px;padding:4px 0 8px}
 .zk-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer}
 .zk-dots button.on{background:#e0457b}
@@ -73,7 +79,7 @@ html,body{margin:0;background:#2b2b2f}
 </header>
 
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
-  <a class="zk-slide" href="#about"><img src="a-udekumi.png" alt="やくたたずざき"><span>やくたたずざき</span></a>
+  <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><img class="ly ly-moji" src="illust-banner/moji.webp" alt="イラスト"><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
   <a class="zk-slide" href="#works"><img src="honoo.png" alt="漫画"><span>漫画</span></a>
   <a class="zk-slide" href="#anime"><img src="a-supesiumu.png" alt="アニメーション"><span>アニメーション</span></a>
