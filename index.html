@@ -358,5 +358,40 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
 })();
 </script>
+<style>
+#zk-ptr{position:fixed;top:0;left:50%;z-index:9998;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#3a3a40;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;transform:translateY(-60px);opacity:0;pointer-events:none}
+#zk-ptr svg{width:22px;height:22px}
+#zk-ptr.anim{transition:transform .25s ease,opacity .25s ease}
+#zk-ptr.ready svg{stroke:#e0457b}
+#zk-ptr.spin svg{animation:ptr-spin .8s linear infinite}
+@keyframes ptr-spin{to{transform:rotate(360deg)}}
+</style>
+<div id="zk-ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#eee" stroke-width="2.5" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div>
+<script>
+/* 下に引っ張ってリロード */
+(function(){
+  var P=document.getElementById('zk-ptr'),I=P.querySelector('svg');
+  var TH=80,MAX=120,sy=0,sx=0,d=0,on=false,lock=null,busy=false;
+  function set(y){P.style.transform='translateY('+(y-50)+'px)';P.style.opacity=Math.min(y/TH,1);I.style.transform='rotate('+(y*3)+'deg)';P.classList.toggle('ready',y>=TH);}
+  document.addEventListener('touchstart',function(e){
+    if(busy||e.touches.length!==1||window.scrollY>0)return;
+    on=true;lock=null;d=0;sy=e.touches[0].clientY;sx=e.touches[0].clientX;P.classList.remove('anim');
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!on)return;
+    var dy=e.touches[0].clientY-sy,dx=e.touches[0].clientX-sx;
+    if(lock===null&&(Math.abs(dx)>8||Math.abs(dy)>8))lock=(Math.abs(dy)>Math.abs(dx)&&dy>0)?'y':'x';
+    if(lock!=='y'||window.scrollY>0){if(lock==='x')on=false;return;}
+    e.preventDefault();
+    d=Math.min(dy*0.5,MAX);set(d);
+  },{passive:false});
+  document.addEventListener('touchend',function(){
+    if(!on)return;on=false;P.classList.add('anim');
+    if(d>=TH){busy=true;P.style.transform='translateY(20px)';P.style.opacity=1;I.style.transform='';P.classList.add('spin');setTimeout(function(){location.reload();},300);}
+    else{P.style.transform='translateY(-60px)';P.style.opacity=0;}
+    d=0;
+  });
+})();
+</script>
 </body>
 </html>
