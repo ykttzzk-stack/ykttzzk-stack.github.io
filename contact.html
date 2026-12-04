@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜やくたたずざき</title>
+<meta name="description" content="やくたたずざきへのお仕事のご依頼・ご相談はこちらから。">
+<style>
+  :root{--bg:#2b2b2f;--panel:#3a3a3f;--text:#eee;--muted:#aaa;--accent:#e0457b;--line:#4a4a50}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8}
+  a{color:var(--accent)}
+  header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+  header img{height:34px;width:auto;display:block}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;margin:48px 0 6px;border-left:6px solid var(--accent);padding-left:12px;line-height:1.3}
+  .en{color:var(--muted);font-size:13px;letter-spacing:.15em;margin:0 0 24px 18px}
+  .lead{color:#ccc;margin:0 0 28px}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+  .row{margin-bottom:22px}
+  label{display:block;font-weight:bold;margin-bottom:6px}
+  label small{font-weight:normal;color:var(--muted);margin-left:6px;font-size:12px}
+  .req{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  .opt{display:inline-block;background:#555;color:#ddd;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #555;background:#232327;color:var(--text);font-size:16px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0457b33}
+  textarea{min-height:200px;resize:vertical;line-height:1.7}
+  .err{color:#ff7a9c;font-size:13px;margin-top:4px;display:none}
+  .row.bad .err{display:block}
+  .row.bad input,.row.bad textarea{border-color:#ff7a9c}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  .note.ng{color:#ff7a9c}
+  button{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;transition:transform .2s,filter .2s}
+  button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .note{color:var(--muted);font-size:13px;margin:14px 0 0;text-align:center}
+  .done{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:24px;margin-top:20px}
+  .done.show{display:block}
+  .done p{margin:0 0 8px}
+  footer{padding:48px 20px 32px;color:#666;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
+  <a class="back" href="./">← トップへ戻る</a>
+</header>
+<main>
+  <h1>お問い合わせ</h1>
+  <p class="en">CONTACT</p>
+  <p class="lead">イラスト制作・Webサイト制作のご依頼やご相談は、こちらのフォームからお送りください。内容を確認のうえ、ご連絡いたします。</p>
+
+  <form id="cf" novalidate>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="row">
+      <label for="f-name">お名前<span class="req">必須</span><small>Name</small></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+      <p class="err">お名前を入力してください。</p>
+    </div>
+    <div class="row">
+      <label for="f-tel">ご連絡先（電話番号など）<span class="opt">任意</span><small>Phone</small></label>
+      <input id="f-tel" name="tel" type="text" autocomplete="tel">
+    </div>
+    <div class="row">
+      <label for="f-mail">メールアドレス<span class="req">必須</span><small>Email</small></label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      <p class="err">メールアドレスを正しく入力してください。</p>
+    </div>
+    <div class="row">
+      <label for="f-body">お問い合わせ内容<span class="req">必須</span><small>Message</small></label>
+      <textarea id="f-body" name="body" required placeholder="ご依頼の内容、ご希望の納期・ご予算などがあればお書きください。"></textarea>
+      <p class="err">お問い合わせ内容を入力してください。</p>
+    </div>
+    <button type="submit" id="send">送信する</button>
+    <p class="note" id="msg">送信後、内容を確認してご連絡いたします。</p>
+  </form>
+
+  <div class="done" id="done">
+    <p><strong>送信しました。ありがとうございます。</strong></p>
+    <p>内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
+    <p><a href="./">トップへ戻る</a></p>
+  </div>
+</main>
+<footer>© 2026 やくたたずざき</footer>
+
+<script>
+(function(){
+  /* 送信先：Formspree（届いた内容が石崎さんのGmailへ転送されます）。
+     Formspreeで作ったフォームのIDを下の FORM_ID に入れてください */
+  var FORM_ID='xoewayjz';
+  var f=document.getElementById('cf'), btn=document.getElementById('send'), msg=document.getElementById('msg');
+  function check(id,ok){var row=document.getElementById(id).closest('.row'); row.classList.toggle('bad',!ok); return ok;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(), tel=f.tel.value.trim(), mail=f.email.value.trim(), body=f.body.value.trim();
+    var ok=check('f-name',!!name) & check('f-mail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) & check('f-body',!!body);
+    if(!ok){var b=f.querySelector('.row.bad input,.row.bad textarea'); if(b)b.focus(); return;}
+    var data=new FormData();
+    data.append('お名前',name); data.append('ご連絡先',tel||'（なし）'); data.append('email',mail); data.append('お問い合わせ内容',body);
+    data.append('_subject','【お問い合わせ】'+name+' 様より'); data.append('_gotcha',f._gotcha.value);
+    btn.disabled=true; btn.textContent='送信中…'; msg.classList.remove('ng'); msg.textContent='送信しています。';
+    fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+      .then(function(res){ if(!res.ok)throw new Error(res.status);
+        f.style.display='none'; document.getElementById('done').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'}); })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='送信する'; msg.classList.add('ng');
+        msg.textContent='送信できませんでした。時間をおいてもう一度お試しください。';
+      });
+  });
+})();
+</script>
+</body>
+</html>
