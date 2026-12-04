@@ -95,6 +95,19 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
 @media(max-width:700px){.zk-slide{width:74vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+/* 読み込み中の砂時計 */
+#zk-loader{position:fixed;inset:0;z-index:9999;background:#2b2b2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s}
+#zk-loader.done{opacity:0;visibility:hidden}
+#zk-loader p{margin:0;color:#aaa;font:600 13px/1 sans-serif;letter-spacing:.3em}
+#zk-loader .hg{width:44px;height:66px;animation:hg-flip 2s ease-in-out infinite}
+#zk-loader .s-top,#zk-loader .s-bot{transform-box:fill-box;transform-origin:center bottom}
+#zk-loader .s-top{animation:hg-top 2s linear infinite}
+#zk-loader .s-bot{animation:hg-bot 2s linear infinite}
+#zk-loader .s-flow{animation:hg-flow 2s linear infinite}
+@keyframes hg-top{0%{transform:scaleY(1)}80%,100%{transform:scaleY(0)}}
+@keyframes hg-bot{0%{transform:scaleY(0)}80%,100%{transform:scaleY(1)}}
+@keyframes hg-flow{0%,78%{opacity:1}80%,100%{opacity:0}}
+@keyframes hg-flip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
 /* スクロールで表示（フェードイン＋入ってくる動き） */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .rv-l{transform:translateX(-60px)}
@@ -105,6 +118,20 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 </style>
 </head>
 <body>
+<div id="zk-loader" role="status" aria-label="読み込み中">
+  <svg class="hg" viewBox="0 0 60 90" aria-hidden="true">
+    <defs>
+      <clipPath id="hg-t"><path d="M12 10H48C48 30 34 38 31 45H29C26 38 12 30 12 10Z"/></clipPath>
+      <clipPath id="hg-b"><path d="M29 45H31C34 52 48 60 48 80H12C12 60 26 52 29 45Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#hg-t)"><rect class="s-top" x="10" y="10" width="40" height="35" fill="#e0457b"/></g>
+    <g clip-path="url(#hg-b)"><rect class="s-bot" x="10" y="45" width="40" height="35" fill="#e0457b"/></g>
+    <rect class="s-flow" x="29.3" y="44" width="1.4" height="36" fill="#e0457b"/>
+    <path d="M12 10H48C48 30 34 38 31 45C34 52 48 60 48 80H12C12 60 26 52 29 45C26 38 12 30 12 10Z" fill="none" stroke="#eee" stroke-width="2"/>
+    <rect x="6" y="4" width="48" height="6" rx="2" fill="#eee"/><rect x="6" y="80" width="48" height="6" rx="2" fill="#eee"/>
+  </svg>
+  <p>NOW LOADING</p>
+</div>
 <div class="zk" id="zk-top">
 <div class="zk-lang" role="radiogroup" aria-label="Language">
   <label><input type="radio" name="zk-lang" value="ja" checked>日本語</label>
@@ -222,7 +249,23 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   window.addEventListener('pointerup',end);
   window.addEventListener('pointercancel',end);
   hero.addEventListener('click',function(e){ if(moved>5){e.preventDefault();e.stopPropagation();} },true);
-  requestAnimationFrame(tick);
+  /* 画像を読み込み終わるまで砂時計を出し、消えてからバナーを入場させる */
+  var t0=Date.now(), isReady=false;
+  function ready(){
+    if(isReady)return; isReady=true;
+    var wait=Math.max(0,800-(Date.now()-t0)); /* 一瞬で消えないよう最低0.8秒は表示 */
+    setTimeout(function(){
+      var L=document.getElementById('zk-loader');
+      if(L){L.classList.add('done'); setTimeout(function(){if(L.parentNode)L.parentNode.removeChild(L);},700);}
+      setTimeout(function(){
+        window.zkReady=true;
+        try{window.dispatchEvent(new Event('zk-ready'));}catch(e){}
+        requestAnimationFrame(tick);
+      },300);
+    },wait);
+  }
+  if(document.readyState==='complete')ready(); else window.addEventListener('load',ready);
+  setTimeout(ready,8000); /* 通信が遅くても8秒で開く */
 })();
 </script>
 <script>
@@ -295,7 +338,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}});
   },{rootMargin:'0px 0px -8% 0px',threshold:0.1});
-  list.forEach(function(el){io.observe(el);});
+  function startIO(){list.forEach(function(el){io.observe(el);});}
+  if(window.zkReady)startIO(); else window.addEventListener('zk-ready',startIO);
 })();
 </script>
 <script>
