@@ -51,18 +51,25 @@
   td{color:#ddd}
   .date{color:var(--muted);font-size:13px;margin-top:20px;text-align:right}
   @media(max-width:600px){th,td{display:block;width:auto}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}}
+  .refnote{display:none;color:var(--muted);font-size:12px;border:1px dashed #555;border-radius:6px;padding:8px 12px;margin:0 0 20px}
+  html[lang=zh] body{font-family:"Noto Sans SC",sans-serif}
+  html[lang=ko] body{font-family:"Noto Sans KR",sans-serif}
+  html:not([lang=ja]) th{white-space:normal}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
   <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
-  <a class="back" href="./">← トップへ戻る</a>
+  <a class="back" href="./" data-i18n="back">← トップへ戻る</a>
 </header>
 <main>
-  <h1>プライバシーポリシー</h1>
+  <h1 data-i18n="h1">プライバシーポリシー</h1>
   <p class="en">PRIVACY POLICY</p>
-  <p class="lead">やくたたずざき（以下「当サイト」）は、お預かりする個人情報を大切に取り扱います。当サイトにおける個人情報の取り扱いは、次のとおりです。</p>
-  <div class="doc">
+  <p class="refnote" data-i18n="refnote"></p>
+  <p class="lead" data-i18n="lead">やくたたずざき（以下「当サイト」）は、お預かりする個人情報を大切に取り扱います。当サイトにおける個人情報の取り扱いは、次のとおりです。</p>
+  <div class="doc" data-i18n="doc">
     <h2>1. 取得する情報</h2>
     <p>お問い合わせフォームからご連絡いただく際に、次の情報をお預かりします。</p>
     <ul><li>お名前</li><li>ご連絡先（電話番号など、ご入力いただいた場合のみ）</li><li>メールアドレス</li><li>お問い合わせ内容</li></ul>
@@ -103,5 +110,21 @@
   </div>
 </main>
 <footer>© 2026 やくたたずざき</footer>
+<script>
+(function(){
+  /* トップページで選んだ言語（ブラウザに保存されたもの）に合わせて表示を切り替える */
+  var l='ja'; try{l=localStorage.getItem('zk-lang')||'ja';}catch(e){}
+  var T={"back": {"en": "← Back to top", "zh": "← 返回首页", "ko": "← 처음으로"}, "refnote": {"en": "This is a reference translation. The Japanese version takes precedence.", "zh": "本页为参考译文，以日文版本为准。", "ko": "이 페이지는 참고용 번역입니다. 일본어판이 우선합니다."}, "_title": {"en": "Privacy Policy | Yakutatazuzaki", "zh": "隐私政策｜やくたたずざき", "ko": "개인정보 처리방침｜やくたたずざき"}, "h1": {"en": "Privacy Policy", "zh": "隐私政策", "ko": "개인정보 처리방침"}, "lead": {"en": "Yakutatazuzaki (\"this site\") takes care in handling the personal information it receives. This site handles personal information as follows.", "zh": "やくたたずざき（以下简称“本站”）会妥善处理收到的个人信息。本站对个人信息的处理如下。", "ko": "やくたたずざき(이하 \"이 사이트\")는 받은 개인정보를 소중히 다룹니다. 이 사이트의 개인정보 취급은 다음과 같습니다."}, "doc": {"en": "\n    <h2>1. Information we collect</h2>\n    <p>When you contact us through the contact form, we receive the following information:</p>\n    <ul><li>Your name</li><li>Your phone number or other contact details (only if provided)</li><li>Your email address</li><li>The content of your message</li></ul>\n    <p>When you request disclosure under the <a href=\"tokushoho.html\">Legal Notice</a>, we also receive the requester's address, date of birth, and a copy of an identity document.</p>\n\n    <h2>2. How we use it</h2>\n    <p>We use this information only for the following purposes:</p>\n    <ul><li>Replying to and contacting you about your inquiry</li><li>Confirming requests, preparing quotes, and communicating about production and delivery</li><li>Verifying the identity of people requesting disclosure (identity documents are deleted once verification is complete)</li></ul>\n\n    <h2>3. Sharing with third parties</h2>\n    <p>We do not share your personal information with third parties, except with your consent or where required by law.</p>\n\n    <h2>4. External services</h2>\n    <p>This site uses the following external services:</p>\n    <ul>\n      <li><strong>Formspree</strong> (USA): receives contact form submissions and forwards them to the site operator's email. Submissions are stored via Formspree's servers.</li>\n      <li><strong>GitHub Pages</strong> (USA): hosts this site. Records such as your IP address may be kept on GitHub's servers when you visit.</li>\n      <li><strong>Google Fonts</strong> (USA): used to display fonts. Your browser connects to Google's servers when pages are displayed.</li>\n    </ul>\n    <p>Each service handles information according to its own privacy policy.</p>\n\n    <h2>5. Data stored in your browser</h2>\n    <p>This site saves your chosen display language in your browser so it can remember it. This setting is never sent to our servers. We do not use cookies for analytics or advertising.</p>\n\n    <h2>6. Security</h2>\n    <p>We manage the personal information we receive appropriately to prevent leaks or loss.</p>\n\n    <h2>7. Requests for disclosure, correction, or deletion</h2>\n    <p>If you would like your personal information disclosed, corrected, or deleted, please contact us through the <a href=\"contact.html\">contact form</a>. We will respond after confirming your identity.</p>\n\n    <h2>8. Changes to this policy</h2>\n    <p>We may review and change this policy as needed. Changes take effect when they are posted on this page.</p>\n\n    <h2>9. Contact</h2>\n    <p>Operator: Yakutatazuzaki<br>Contact: <a href=\"contact.html\">Contact form</a></p>\n\n    <p class=\"date\">Established: December 4, 2026</p>\n", "zh": "\n    <h2>1. 收集的信息</h2>\n    <p>当您通过联系表单与我们联系时，我们会收到以下信息：</p>\n    <ul><li>姓名</li><li>联系方式（电话等，仅在填写时）</li><li>电子邮箱</li><li>咨询内容</li></ul>\n    <p>此外，当您申请披露<a href=\"tokushoho.html\">特定商业交易法相关说明</a>中的信息时，我们会收到申请人本人的住址、出生日期及身份证明文件的复印件。</p>\n\n    <h2>2. 使用目的</h2>\n    <p>收到的信息仅用于以下目的：</p>\n    <ul><li>回复咨询及与您联系</li><li>确认委托内容、报价以及关于制作和交付的沟通</li><li>确认申请披露者为本人（身份证明文件在确认完毕后立即删除）</li></ul>\n\n    <h2>3. 向第三方提供</h2>\n    <p>除获得本人同意或依据法律的情况外，我们不会向第三方提供您的个人信息。</p>\n\n    <h2>4. 使用的外部服务</h2>\n    <p>本站使用以下外部服务：</p>\n    <ul>\n      <li><strong>Formspree</strong>（美国）：用于接收联系表单的内容并转发到本站运营者的邮箱。发送内容会经由Formspree的服务器保存。</li>\n      <li><strong>GitHub Pages</strong>（美国）：用于发布本站。访问时，IP地址等记录可能会保留在GitHub的服务器上。</li>\n      <li><strong>Google Fonts</strong>（美国）：用于显示文字。显示页面时，您的浏览器会连接到Google的服务器。</li>\n    </ul>\n    <p>各项服务对信息的处理，遵循各自的隐私政策。</p>\n\n    <h2>5. 浏览器中的保存</h2>\n    <p>为了记住您选择的显示语言，本站会将该设置保存在您的浏览器中。此信息不会发送到本站的服务器。本站不使用用于访问分析或广告的Cookie。</p>\n\n    <h2>6. 安全管理</h2>\n    <p>我们会妥善管理收到的个人信息，防止泄露或丢失。</p>\n\n    <h2>7. 申请披露、更正、删除</h2>\n    <p>如需披露、更正或删除您的个人信息，请通过<a href=\"contact.html\">联系表单</a>与我们联系。确认为本人后，我们将进行处理。</p>\n\n    <h2>8. 本政策的变更</h2>\n    <p>本政策可能会根据需要进行修订。变更后的内容自刊登于本页面之时起生效。</p>\n\n    <h2>9. 咨询窗口</h2>\n    <p>运营者：やくたたずざき<br>联系方式：<a href=\"contact.html\">联系表单</a></p>\n\n    <p class=\"date\">制定日期：2026年12月4日</p>\n", "ko": "\n    <h2>1. 수집하는 정보</h2>\n    <p>문의 양식으로 연락하실 때, 다음 정보를 받습니다.</p>\n    <ul><li>이름</li><li>연락처(전화번호 등, 입력하신 경우에만)</li><li>이메일 주소</li><li>문의 내용</li></ul>\n    <p>또한 <a href=\"tokushoho.html\">특정상거래법에 따른 표기</a>의 공개를 청구하실 때에는, 청구인 본인의 주소·생년월일과 본인 확인 서류의 사본을 받습니다.</p>\n\n    <h2>2. 이용 목적</h2>\n    <p>받은 정보는 다음 목적으로만 사용합니다.</p>\n    <ul><li>문의에 대한 답변 및 연락</li><li>의뢰 내용 확인, 견적, 제작·납품에 관한 연락</li><li>공개를 청구하신 분이 본인인지 확인(본인 확인 서류는 확인이 끝나는 대로 삭제합니다)</li></ul>\n\n    <h2>3. 제3자 제공</h2>\n    <p>본인의 동의가 있는 경우나 법령에 따른 경우를 제외하고, 개인정보를 제3자에게 제공하지 않습니다.</p>\n\n    <h2>4. 외부 서비스 이용</h2>\n    <p>이 사이트는 다음 외부 서비스를 이용합니다.</p>\n    <ul>\n      <li><strong>Formspree</strong>(미국): 문의 양식의 내용을 받아 사이트 운영자의 메일로 전달하기 위해 이용합니다. 보내신 내용은 Formspree 서버를 거쳐 보관됩니다.</li>\n      <li><strong>GitHub Pages</strong>(미국): 이 사이트를 공개하기 위해 이용합니다. 접속 시 IP 주소 등의 기록이 GitHub 서버에 남을 수 있습니다.</li>\n      <li><strong>Google Fonts</strong>(미국): 글꼴 표시에 이용합니다. 페이지를 표시할 때 브라우저가 Google 서버에 접속합니다.</li>\n    </ul>\n    <p>각 서비스에서의 정보 취급은 각 서비스의 개인정보 처리방침을 따릅니다.</p>\n\n    <h2>5. 브라우저 저장에 대하여</h2>\n    <p>선택하신 표시 언어를 기억하기 위해, 브라우저 안에 설정을 저장합니다. 이 정보는 사이트 서버로 전송되지 않습니다. 접속 분석이나 광고를 위한 쿠키는 사용하지 않습니다.</p>\n\n    <h2>6. 안전 관리</h2>\n    <p>받은 개인정보는 유출이나 분실이 일어나지 않도록 적절히 관리합니다.</p>\n\n    <h2>7. 공개·정정·삭제 청구</h2>\n    <p>본인의 개인정보 공개·정정·삭제를 원하시는 경우, <a href=\"contact.html\">문의 양식</a>으로 연락해 주세요. 본인임을 확인한 후 대응하겠습니다.</p>\n\n    <h2>8. 방침의 변경</h2>\n    <p>이 방침은 필요에 따라 내용을 검토하여 변경할 수 있습니다. 변경된 내용은 이 페이지에 게재한 시점부터 효력이 있습니다.</p>\n\n    <h2>9. 문의 창구</h2>\n    <p>운영자: やくたたずざき<br>연락: <a href=\"contact.html\">문의 양식</a></p>\n\n    <p class=\"date\">제정일: 2026년 12월 4일</p>\n"}};
+  window.zt=function(k,ja){var t=T[k]; return (l!=='ja'&&t&&t[l]!==undefined)?t[l]:ja;};
+  if(l==='ja')return;
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){var t=T[els[i].getAttribute('data-i18n')]; if(t&&t[l]!==undefined)els[i].innerHTML=t[l];}
+  var ph=document.querySelectorAll('[data-i18n-ph]');
+  for(var j=0;j<ph.length;j++){var p=T[ph[j].getAttribute('data-i18n-ph')]; if(p&&p[l]!==undefined)ph[j].setAttribute('placeholder',p[l]);}
+  var rn=document.querySelector('.refnote'); if(rn)rn.style.display='block';
+  document.documentElement.lang=l;
+  if(T._title&&T._title[l])document.title=T._title[l];
+})();
+</script>
 </body>
 </html>

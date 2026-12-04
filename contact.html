@@ -39,51 +39,74 @@
   .done.show{display:block}
   .done p{margin:0 0 8px}
   footer{padding:48px 20px 32px;color:#666;font-size:12px;text-align:center}
+  .refnote{display:none;color:var(--muted);font-size:12px;border:1px dashed #555;border-radius:6px;padding:8px 12px;margin:0 0 20px}
+  html[lang=zh] body{font-family:"Noto Sans SC",sans-serif}
+  html[lang=ko] body{font-family:"Noto Sans KR",sans-serif}
+  html:not([lang=ja]) th{white-space:normal}
+  html:not([lang=ja]) label small{display:none}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
   <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
-  <a class="back" href="./">← トップへ戻る</a>
+  <a class="back" href="./" data-i18n="back">← トップへ戻る</a>
 </header>
 <main>
-  <h1>お問い合わせ</h1>
+  <h1 data-i18n="h1">お問い合わせ</h1>
   <p class="en">CONTACT</p>
-  <p class="lead">イラスト制作・Webサイト制作のご依頼やご相談は、こちらのフォームからお送りください。内容を確認のうえ、ご連絡いたします。</p>
+  <p class="lead" data-i18n="lead">イラスト制作・Webサイト制作のご依頼やご相談は、こちらのフォームからお送りください。内容を確認のうえ、ご連絡いたします。</p>
 
   <form id="cf" novalidate>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <div class="row">
-      <label for="f-name">お名前<span class="req">必須</span><small>Name</small></label>
+      <label for="f-name"><span data-i18n="l_name">お名前<span class="req">必須</span></span><small>Name</small></label>
       <input id="f-name" name="name" type="text" autocomplete="name" required>
-      <p class="err">お名前を入力してください。</p>
+      <p class="err" data-i18n="e_name">お名前を入力してください。</p>
     </div>
     <div class="row">
-      <label for="f-tel">ご連絡先（電話番号など）<span class="opt">任意</span><small>Phone</small></label>
+      <label for="f-tel"><span data-i18n="l_tel">ご連絡先（電話番号など）<span class="opt">任意</span></span><small>Phone</small></label>
       <input id="f-tel" name="tel" type="text" autocomplete="tel">
     </div>
     <div class="row">
-      <label for="f-mail">メールアドレス<span class="req">必須</span><small>Email</small></label>
+      <label for="f-mail"><span data-i18n="l_mail">メールアドレス<span class="req">必須</span></span><small>Email</small></label>
       <input id="f-mail" name="email" type="email" autocomplete="email" required>
-      <p class="err">メールアドレスを正しく入力してください。</p>
+      <p class="err" data-i18n="e_mail">メールアドレスを正しく入力してください。</p>
     </div>
     <div class="row">
-      <label for="f-body">お問い合わせ内容<span class="req">必須</span><small>Message</small></label>
-      <textarea id="f-body" name="body" required placeholder="ご依頼の内容、ご希望の納期・ご予算などがあればお書きください。"></textarea>
-      <p class="err">お問い合わせ内容を入力してください。</p>
+      <label for="f-body"><span data-i18n="l_body">お問い合わせ内容<span class="req">必須</span></span><small>Message</small></label>
+      <textarea id="f-body" name="body" required data-i18n-ph="ph_body" placeholder="ご依頼の内容、ご希望の納期・ご予算などがあればお書きください。"></textarea>
+      <p class="err" data-i18n="e_body">お問い合わせ内容を入力してください。</p>
     </div>
-    <button type="submit" id="send">送信する</button>
-    <p class="note" id="msg">送信後、内容を確認してご連絡いたします。</p>
+    <button type="submit" id="send" data-i18n="send">送信する</button>
+    <p class="note" id="msg" data-i18n="note">送信後、内容を確認してご連絡いたします。</p>
   </form>
 
   <div class="done" id="done">
-    <p><strong>送信しました。ありがとうございます。</strong></p>
-    <p>内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
-    <p><a href="./">トップへ戻る</a></p>
+    <p data-i18n="d1"><strong>送信しました。ありがとうございます。</strong></p>
+    <p data-i18n="d2">内容を確認のうえ、ご入力いただいたメールアドレスへご連絡いたします。</p>
+    <p><a href="./" data-i18n="d3">トップへ戻る</a></p>
   </div>
 </main>
 <footer>© 2026 やくたたずざき</footer>
 
+<script>
+(function(){
+  /* トップページで選んだ言語（ブラウザに保存されたもの）に合わせて表示を切り替える */
+  var l='ja'; try{l=localStorage.getItem('zk-lang')||'ja';}catch(e){}
+  var T={"back": {"en": "← Back to top", "zh": "← 返回首页", "ko": "← 처음으로"}, "refnote": {"en": "This is a reference translation. The Japanese version takes precedence.", "zh": "本页为参考译文，以日文版本为准。", "ko": "이 페이지는 참고용 번역입니다. 일본어판이 우선합니다."}, "_title": {"en": "Contact | Yakutatazuzaki", "zh": "联系我们｜やくたたずざき", "ko": "문의｜やくたたずざき"}, "h1": {"en": "Contact", "zh": "联系我们", "ko": "문의"}, "lead": {"en": "For illustration or website commissions and other inquiries, please use the form below. I will review your message and get back to you.", "zh": "如需委托插画或网站制作，或有其他咨询，请通过下方表单发送。确认内容后会与您联系。", "ko": "일러스트·웹사이트 제작 의뢰나 상담은 아래 양식으로 보내 주세요. 내용을 확인한 후 연락드리겠습니다."}, "l_name": {"en": "Name<span class=\"req\">Required</span>", "zh": "姓名<span class=\"req\">必填</span>", "ko": "이름<span class=\"req\">필수</span>"}, "l_tel": {"en": "Phone or other contact<span class=\"opt\">Optional</span>", "zh": "联系方式（电话等）<span class=\"opt\">选填</span>", "ko": "연락처(전화번호 등)<span class=\"opt\">선택</span>"}, "l_mail": {"en": "Email<span class=\"req\">Required</span>", "zh": "电子邮箱<span class=\"req\">必填</span>", "ko": "이메일<span class=\"req\">필수</span>"}, "l_body": {"en": "Message<span class=\"req\">Required</span>", "zh": "咨询内容<span class=\"req\">必填</span>", "ko": "문의 내용<span class=\"req\">필수</span>"}, "e_name": {"en": "Please enter your name.", "zh": "请填写姓名。", "ko": "이름을 입력해 주세요."}, "e_mail": {"en": "Please enter a valid email address.", "zh": "请填写正确的电子邮箱。", "ko": "올바른 이메일 주소를 입력해 주세요."}, "e_body": {"en": "Please enter your message.", "zh": "请填写咨询内容。", "ko": "문의 내용을 입력해 주세요."}, "ph_body": {"en": "Tell me about your request, and your preferred deadline and budget if you have them.", "zh": "请写下委托内容，如有希望的交期和预算也请一并填写。", "ko": "의뢰 내용과 희망 납기·예산이 있으면 적어 주세요."}, "send": {"en": "Send", "zh": "发送", "ko": "보내기"}, "note": {"en": "I will review your message after it is sent and get back to you.", "zh": "发送后，确认内容后会与您联系。", "ko": "보내 주시면 내용을 확인한 후 연락드리겠습니다."}, "sending": {"en": "Sending…", "zh": "发送中…", "ko": "보내는 중…"}, "sending_msg": {"en": "Sending your message.", "zh": "正在发送。", "ko": "보내고 있습니다."}, "fail": {"en": "Your message could not be sent. Please try again later.", "zh": "发送失败，请稍后再试。", "ko": "보내지 못했습니다. 잠시 후 다시 시도해 주세요."}, "d1": {"en": "<strong>Sent. Thank you!</strong>", "zh": "<strong>已发送，谢谢！</strong>", "ko": "<strong>전송되었습니다. 감사합니다!</strong>"}, "d2": {"en": "I will review your message and reply to the email address you entered.", "zh": "确认内容后，会回复到您填写的电子邮箱。", "ko": "내용을 확인한 후 입력하신 이메일 주소로 연락드리겠습니다."}, "d3": {"en": "Back to top", "zh": "返回首页", "ko": "처음으로"}};
+  window.zt=function(k,ja){var t=T[k]; return (l!=='ja'&&t&&t[l]!==undefined)?t[l]:ja;};
+  if(l==='ja')return;
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){var t=T[els[i].getAttribute('data-i18n')]; if(t&&t[l]!==undefined)els[i].innerHTML=t[l];}
+  var ph=document.querySelectorAll('[data-i18n-ph]');
+  for(var j=0;j<ph.length;j++){var p=T[ph[j].getAttribute('data-i18n-ph')]; if(p&&p[l]!==undefined)ph[j].setAttribute('placeholder',p[l]);}
+  var rn=document.querySelector('.refnote'); if(rn)rn.style.display='block';
+  document.documentElement.lang=l;
+  if(T._title&&T._title[l])document.title=T._title[l];
+})();
+</script>
 <script>
 (function(){
   /* 送信先：Formspree（届いた内容が石崎さんのGmailへ転送されます）。
@@ -99,13 +122,13 @@
     var data=new FormData();
     data.append('お名前',name); data.append('ご連絡先',tel||'（なし）'); data.append('email',mail); data.append('お問い合わせ内容',body);
     data.append('_subject','【お問い合わせ】'+name+' 様より'); data.append('_gotcha',f._gotcha.value);
-    btn.disabled=true; btn.textContent='送信中…'; msg.classList.remove('ng'); msg.textContent='送信しています。';
+    btn.disabled=true; btn.textContent=zt('sending','送信中…'); msg.classList.remove('ng'); msg.textContent=zt('sending_msg','送信しています。');
     fetch('https://formspree.io/f/'+FORM_ID,{method:'POST',body:data,headers:{'Accept':'application/json'}})
       .then(function(res){ if(!res.ok)throw new Error(res.status);
         f.style.display='none'; document.getElementById('done').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'}); })
       .catch(function(){
-        btn.disabled=false; btn.textContent='送信する'; msg.classList.add('ng');
-        msg.textContent='送信できませんでした。時間をおいてもう一度お試しください。';
+        btn.disabled=false; btn.textContent=zt('send','送信する'); msg.classList.add('ng');
+        msg.textContent=zt('fail','送信できませんでした。時間をおいてもう一度お試しください。');
       });
   });
 })();
