@@ -220,7 +220,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   <li><time datetime="2026-11-25">2026.11.25</time><span data-i18n="n4">サイトを開設しました</span></li>
 </ul></section>
 
-<section class="zk-sec" id="uragami"><h2 data-i18n="ura">スタジオ裏紙</h2><div class="zk-ura">
+<section class="zk-sec" id="uragami" aria-label="スタジオ裏紙"><div class="zk-ura">
   <div class="zk-ura-logo" id="zk-ura-logo"><img src="uragami/logo-color.png" alt="STUDIO ウラガミ"><p class="zk-ura-genre" data-i18n="ura_genre">イラスト・アニメ・漫画</p></div>
   <div class="zk-ura-txt">
     <p class="zk-ura-lead" data-i18n="ura_lead">世の中、不幸ばかりじゃない。</p>
@@ -455,7 +455,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   for(var i=0;i<secs.length;i++){
     var sec=secs[i];
     if(sec.id==='uragami'){
-      add(sec.querySelector('h2'),'rv-l',0);
+      add(sec.querySelector('.zk-ura-logo'),'',0);
       var ps=sec.querySelectorAll('.zk-ura-txt p'); for(var q=0;q<ps.length;q++)add(ps[q],'',1.2+q*0.25); continue;
     }
     if(sec.classList.contains('zk-about')){
@@ -469,7 +469,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   if(!('IntersectionObserver' in window)){for(var k=0;k<list.length;k++)list[k].classList.add('in'); var lg0=document.getElementById('zk-ura-logo'); if(lg0)lg0.classList.add('show'); return;}
   var io=new IntersectionObserver(function(es){
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);
-      if(en.target.parentNode&&en.target.parentNode.id==='uragami'){var lg=document.getElementById('zk-ura-logo'); if(lg)setTimeout(function(){lg.classList.add('show');},300);}}});
+      if(en.target.id==='zk-ura-logo'){var lg=document.getElementById('zk-ura-logo'); if(lg)setTimeout(function(){lg.classList.add('show');},300);}}});
   },{rootMargin:'0px 0px -8% 0px',threshold:0.1});
   function startIO(){list.forEach(function(el){io.observe(el);});}
   if(window.zkReady)startIO(); else window.addEventListener('zk-ready',startIO);
