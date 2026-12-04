@@ -146,19 +146,28 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-ura-txt p{line-height:1.9;color:#ccc;margin:0 0 14px}
 @media(max-width:700px){.zk-ura-txt{text-align:left}}
 @media(prefers-reduced-motion:reduce){.zk-ura-logo img{clip-path:none;transition:none}.zk-ura-genre{opacity:1;transition:none}}
-/* 読み込み中の砂時計 */
-#zk-loader{position:fixed;inset:0;z-index:9999;background:#2b2b2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s}
+/* 入口画面：読み込みバー → 言語を選んで入る */
+#zk-loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 40%,#3a2550 0%,#1d1626 55%,#141017 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;box-sizing:border-box;transition:opacity .6s ease,visibility .6s;font-family:"Noto Sans JP",sans-serif}
 #zk-loader.done{opacity:0;visibility:hidden}
-#zk-loader p{margin:0;color:#aaa;font:600 13px/1 sans-serif;letter-spacing:.3em}
-#zk-loader .hg{width:44px;height:66px;animation:hg-flip 2s ease-in-out infinite}
-#zk-loader .s-top,#zk-loader .s-bot{transform-box:fill-box;transform-origin:center bottom}
-#zk-loader .s-top{animation:hg-top 2s linear infinite}
-#zk-loader .s-bot{animation:hg-bot 2s linear infinite}
-#zk-loader .s-flow{animation:hg-flow 2s linear infinite}
-@keyframes hg-top{0%{transform:scaleY(1)}80%,100%{transform:scaleY(0)}}
-@keyframes hg-bot{0%{transform:scaleY(0)}80%,100%{transform:scaleY(1)}}
-@keyframes hg-flow{0%,78%{opacity:1}80%,100%{opacity:0}}
-@keyframes hg-flip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+#zk-loader .ld-logo{width:min(320px,70vw);height:auto;animation:ld-float 3s ease-in-out infinite}
+@keyframes ld-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#zk-loader .ld-load{display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+#zk-loader .ld-bar{width:min(260px,60vw);height:2px;background:#ffffff22;border-radius:2px;overflow:hidden}
+#zk-loader .ld-bar i{display:block;height:100%;width:0;background:#e0457b;box-shadow:0 0 8px #e0457b;transition:width .3s ease}
+#zk-loader .ld-pct{margin:0;color:#aaa;font:600 12px/1 sans-serif;letter-spacing:.3em}
+#zk-loader .ld-lang{display:none;flex-direction:column;align-items:center;gap:18px;animation:ld-in .6s ease both}
+#zk-loader.ready .ld-load{display:none}
+#zk-loader.ready .ld-lang{display:flex}
+@keyframes ld-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#zk-loader .ld-lang p{margin:0;color:#bbb;font-size:13px;letter-spacing:.2em;text-align:center}
+#zk-loader .ld-btns{display:grid;grid-template-columns:repeat(4,auto);gap:12px}
+#zk-loader .ld-btns button{min-width:120px;padding:14px 20px;border:1px solid #ffffff40;border-radius:999px;background:#ffffff0d;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#zk-loader .ld-btns button:hover,#zk-loader .ld-btns button:focus-visible{background:#e0457b;border-color:#e0457b;transform:translateY(-2px);outline:none}
+#zk-loader .ld-btns button.last{border-color:#e0457b}
+#zk-loader .ld-btns button[lang=zh]{font-family:"Noto Sans SC",sans-serif}
+#zk-loader .ld-btns button[lang=ko]{font-family:"Noto Sans KR",sans-serif}
+@media(max-width:600px){#zk-loader .ld-btns{grid-template-columns:repeat(2,1fr)}#zk-loader .ld-btns button{min-width:0}}
+@media(prefers-reduced-motion:reduce){#zk-loader .ld-logo{animation:none}}
 /* スクロールで表示（フェードイン＋入ってくる動き） */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .rv-l{transform:translateX(-60px)}
@@ -169,19 +178,18 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 </style>
 </head>
 <body>
-<div id="zk-loader" role="status" aria-label="読み込み中">
-  <svg class="hg" viewBox="0 0 60 90" aria-hidden="true">
-    <defs>
-      <clipPath id="hg-t"><path d="M12 10H48C48 30 34 38 31 45H29C26 38 12 30 12 10Z"/></clipPath>
-      <clipPath id="hg-b"><path d="M29 45H31C34 52 48 60 48 80H12C12 60 26 52 29 45Z"/></clipPath>
-    </defs>
-    <g clip-path="url(#hg-t)"><rect class="s-top" x="10" y="10" width="40" height="35" fill="#e0457b"/></g>
-    <g clip-path="url(#hg-b)"><rect class="s-bot" x="10" y="45" width="40" height="35" fill="#e0457b"/></g>
-    <rect class="s-flow" x="29.3" y="44" width="1.4" height="36" fill="#e0457b"/>
-    <path d="M12 10H48C48 30 34 38 31 45C34 52 48 60 48 80H12C12 60 26 52 29 45C26 38 12 30 12 10Z" fill="none" stroke="#eee" stroke-width="2"/>
-    <rect x="6" y="4" width="48" height="6" rx="2" fill="#eee"/><rect x="6" y="80" width="48" height="6" rx="2" fill="#eee"/>
-  </svg>
-  <p>NOW LOADING</p>
+<div id="zk-loader" role="dialog" aria-label="やくたたずざき">
+  <img class="ld-logo" src="logo-white.png" alt="やくたたずざき">
+  <div class="ld-load" role="status" aria-label="読み込み中"><div class="ld-bar"><i id="zk-ld-fill"></i></div><p class="ld-pct" id="zk-ld-pct">0%</p></div>
+  <div class="ld-lang">
+    <p>言語を選んでください<br>Select your language</p>
+    <div class="ld-btns">
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="zh" lang="zh">中文</button>
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+    </div>
+  </div>
 </div>
 <div class="zk" id="zk-top">
 <div class="zk-lang" role="radiogroup" aria-label="Language">
@@ -213,7 +221,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 </ul></section>
 
 <section class="zk-sec" id="uragami"><h2 data-i18n="ura">スタジオ裏紙</h2><div class="zk-ura">
-  <div class="zk-ura-logo" id="zk-ura-logo"><img src="uragami/logo-white.png" alt="STUDIO ウラガミ"><p class="zk-ura-genre" data-i18n="ura_genre">イラスト・アニメ・漫画</p></div>
+  <div class="zk-ura-logo" id="zk-ura-logo"><img src="uragami/logo-color.png" alt="STUDIO ウラガミ"><p class="zk-ura-genre" data-i18n="ura_genre">イラスト・アニメ・漫画</p></div>
   <div class="zk-ura-txt">
     <p class="zk-ura-lead" data-i18n="ura_lead">世の中、不幸ばかりじゃない。</p>
     <p data-i18n="ura_p1">どんな紙も、裏返せばまっさらな画用紙になる。スタジオ裏紙は、やくたたずざきが一人で、AIの力も借りながらイラスト・アニメ・漫画をつくる創作スタジオです。</p>
@@ -319,12 +327,11 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   window.addEventListener('pointerup',end);
   window.addEventListener('pointercancel',end);
   hero.addEventListener('click',function(e){ if(moved>5){e.preventDefault();e.stopPropagation();} },true);
-  /* 画像を読み込み終わるまで砂時計を出し、消えてからバナーを入場させる */
-  var t0=Date.now(), isReady=false;
-  function ready(){
+  /* 入口画面で言語が選ばれたら（または選択済みなら）、画面を消してバナーを入場させる */
+  var isReady=false;
+  window.zkStart=function(){
     if(isReady)return; isReady=true;
-    var wait=Math.max(0,800-(Date.now()-t0)); /* 一瞬で消えないよう最低0.8秒は表示 */
-    setTimeout(function(){
+    (function(){
       var L=document.getElementById('zk-loader');
       if(L){L.classList.add('done'); setTimeout(function(){if(L.parentNode)L.parentNode.removeChild(L);},700);}
       setTimeout(function(){
@@ -332,10 +339,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
         try{window.dispatchEvent(new Event('zk-ready'));}catch(e){}
         requestAnimationFrame(tick);
       },300);
-    },wait);
-  }
-  if(document.readyState==='complete')ready(); else window.addEventListener('load',ready);
-  setTimeout(ready,8000); /* 通信が遅くても8秒で開く */
+    })();
+  };
 })();
 </script>
 <script>
@@ -397,6 +402,48 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   for(var j=0;j<radios.length;j++)radios[j].addEventListener('change',function(){setLang(this.value);});
   var saved=null; try{saved=localStorage.getItem('zk-lang');}catch(e){}
   if(saved&&saved!=='ja')setLang(saved);
+  window.zkSetLang=setLang;
+})();
+</script>
+<script>
+(function(){
+  /* 入口画面：画像の読み込み具合をバーで見せ、終わったら言語ボタンを出す。
+     同じタブで2回目以降（再読み込みなど）は選択を省略してそのまま入る */
+  var L=document.getElementById('zk-loader'); if(!L){window.zkStart&&window.zkStart();return;}
+  var fill=document.getElementById('zk-ld-fill'), pct=document.getElementById('zk-ld-pct');
+  var chosen=false; try{chosen=sessionStorage.getItem('zk-entered')==='1';}catch(e){}
+  var saved='ja'; try{saved=localStorage.getItem('zk-lang')||'ja';}catch(e){}
+  var t0=Date.now(), shown=0, done=false;
+  function progress(){
+    var imgs=document.images, n=0, ok=0;
+    for(var i=0;i<imgs.length;i++){ if(imgs[i].closest&&imgs[i].closest('#zk-loader'))continue; if(imgs[i].loading==='lazy')continue; n++; if(imgs[i].complete)ok++; }
+    return n?ok/n:1;
+  }
+  function step(){
+    var p=done?1:Math.min(progress(),0.97);
+    shown+=(p-shown)*0.25; if(done&&shown>0.995)shown=1;
+    fill.style.width=(shown*100)+'%'; pct.textContent=Math.round(shown*100)+'%';
+    if(shown>=1){ setTimeout(finish,250); return; }
+    requestAnimationFrame(step);
+  }
+  function finish(){
+    if(chosen){ setTimeout(window.zkStart,Math.max(0,800-(Date.now()-t0))); return; }
+    L.classList.add('ready');
+    var btns=L.querySelectorAll('.ld-btns button');
+    for(var i=0;i<btns.length;i++){
+      if(btns[i].getAttribute('data-lang')===saved){btns[i].classList.add('last'); btns[i].focus({preventScroll:true});}
+      btns[i].addEventListener('click',function(){
+        var l=this.getAttribute('data-lang');
+        if(window.zkSetLang)window.zkSetLang(l);
+        try{sessionStorage.setItem('zk-entered','1');}catch(e){}
+        window.zkStart&&window.zkStart();
+      });
+    }
+  }
+  function loaded(){done=true;}
+  if(document.readyState==='complete')loaded(); else window.addEventListener('load',loaded);
+  setTimeout(loaded,8000); /* 通信が遅くても8秒で先へ進む */
+  requestAnimationFrame(step);
 })();
 </script>
 <script>
