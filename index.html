@@ -18,8 +18,8 @@ html,body{margin:0;background:#2b2b2f}
 .zk-cta,.zk-btn{background:#e0457b;color:#fff!important;padding:10px 20px;border-radius:999px;font-weight:bold;display:inline-block}
 .zk-hero{overflow:hidden;background:#2b2b2f;padding:24px 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .zk-hero.drag{cursor:grabbing}
-.zk-track{display:flex;gap:16px;width:max-content;will-change:transform}
-.zk-slide{position:relative;flex:0 0 auto;width:min(70vw,900px);aspect-ratio:16/9;display:block;border-radius:8px;overflow:hidden;background:#111}
+.zk-track{display:flex;gap:16px;width:max-content;will-change:transform;transform:translateX(100vw)}
+.zk-slide{position:relative;flex:0 0 auto;width:min(58vw,760px);aspect-ratio:16/9;display:block;border-radius:8px;overflow:hidden;background:#111}
 .zk-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;pointer-events:none;-webkit-user-drag:none}
 .zk-slide span{position:absolute;left:5%;bottom:8%;font-size:clamp(20px,3.5vw,40px);font-weight:bold;color:#fff;text-shadow:0 0 10px #000}
 .zk-layer{background:linear-gradient(#96c8ff,#ffffff);container-type:inline-size}
@@ -94,7 +94,13 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-cols a{display:block;color:#aaa;font-size:14px;line-height:2}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
-@media(max-width:700px){.zk-slide{width:85vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+@media(max-width:700px){.zk-slide{width:74vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+/* スクロールで表示（フェードイン＋入ってくる動き） */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.rv-l{transform:translateX(-60px)}
+.rv-r{transform:translateX(60px)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.zk-track{transform:none}}
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
@@ -175,15 +181,26 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   var track=document.getElementById('zk-track');
   var n=track.children.length;
   track.innerHTML+=track.innerHTML;
-  var x=0, speed=0.5, dragging=false, startX=0, startOff=0, moved=0, target=null;
+  var x=0, speed=0.5, cur=speed, dragging=false, startX=0, startOff=0, moved=0, target=null;
+  /* 電車みたいに右の画面外から入ってきて、止まって、ゆっくり動き出す */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var entering=!reduce, enterT0=null, enterDur=2200, fromX=0, pauseUntil=0;
+  if(entering){cur=0;}
   var dotsBox=document.getElementById('zk-dots'), dots=[];
   function sw(){return track.children[0].offsetWidth+16;}
   for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=function(){target=-i*sw();};dotsBox.appendChild(b);dots.push(b);})(i);}
   function wrap(){var h=n*sw(); if(h<=0)return; while(x<=-h)x+=h; while(x>0)x-=h;}
-  function tick(){
-    if(target!==null){x+=(target-x)*0.12; if(Math.abs(target-x)<0.5){x=target;target=null;}}
-    else if(!dragging)x-=speed;
-    wrap();
+  function tick(now){
+    if(entering){
+      if(enterT0===null){enterT0=now; fromX=hero.clientWidth;}
+      var p=Math.min(1,(now-enterT0)/enterDur);
+      var e=1-Math.pow(1-p,4); /* だんだんブレーキをかけて停車 */
+      x=fromX*(1-e);
+      if(p>=1){entering=false; x=0; pauseUntil=now+800;}
+    }
+    else if(target!==null){x+=(target-x)*0.12; if(Math.abs(target-x)<0.5){x=target;target=null;}}
+    else if(!dragging && now>=pauseUntil){cur+=(speed-cur)*0.015; x-=cur;} /* ゆっくり加速して発車 */
+    if(!entering)wrap();
     track.style.transform='translateX('+x+'px)';
     var idx=Math.round(-x/sw())%n; if(idx<0)idx+=n;
     for(var j=0;j<n;j++)dots[j].className=(j===idx)?'on':'';
@@ -192,6 +209,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   hero.addEventListener('dragstart',function(e){e.preventDefault();});
   hero.addEventListener('pointerdown',function(e){
     e.preventDefault();
+    if(entering)return;
     dragging=true; target=null; moved=0; startX=e.clientX; startOff=x; hero.classList.add('drag');
   });
   window.addEventListener('pointermove',function(e){
@@ -255,6 +273,29 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   for(var j=0;j<radios.length;j++)radios[j].addEventListener('change',function(){setLang(this.value);});
   var saved=null; try{saved=localStorage.getItem('zk-lang');}catch(e){}
   if(saved&&saved!=='ja')setLang(saved);
+})();
+</script>
+<script>
+(function(){
+  /* スクロールしたら下のコンテンツをフェードイン＋スライドで表示 */
+  var list=[];
+  function add(el,cls,delay){if(!el)return; el.classList.add('rv'); if(cls)el.classList.add(cls); if(delay)el.style.transitionDelay=delay+'s'; list.push(el);}
+  var secs=document.querySelectorAll('.zk-sec');
+  for(var i=0;i<secs.length;i++){
+    var sec=secs[i];
+    if(sec.classList.contains('zk-about')){
+      add(sec.querySelector('img'),'rv-l',0); add(sec.querySelector('div'),'rv-r',0.15); continue;
+    }
+    add(sec.querySelector('h2'),'rv-l',0);
+    var items=sec.querySelectorAll('.zk-card,.zk-gallery img,.zk-anime,.zk-plan,.zk-sns a');
+    for(var j=0;j<items.length;j++)add(items[j],'',0.1+j*0.08);
+  }
+  add(document.querySelector('.zk-foot .zk-cols'),'',0);
+  if(!('IntersectionObserver' in window)){for(var k=0;k<list.length;k++)list[k].classList.add('in'); return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.1});
+  list.forEach(function(el){io.observe(el);});
 })();
 </script>
 <script>
