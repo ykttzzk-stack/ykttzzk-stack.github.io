@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>やくたたずざき</title>
+<script>
+/* 開いたときは必ずトップ（大バナー）から表示する */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+window.addEventListener('load',function(){window.scrollTo(0,0)});
+window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,0)});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;family=Noto+Sans+KR:wght@900&amp;family=Noto+Sans+SC:wght@900&amp;display=swap" rel="stylesheet">
 <style>
