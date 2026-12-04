@@ -12,7 +12,7 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
 window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,0)});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;family=Noto+Sans+KR:wght@900&amp;family=Noto+Sans+SC:wght@900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&amp;family=Noto+Sans+KR:wght@900&amp;family=Noto+Sans+SC:wght@900&amp;family=Noto+Serif+JP:wght@700;900&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#2b2b2f}
 .zk{background:#2b2b2f;color:#eee;font-family:sans-serif;margin:0}
@@ -102,6 +102,26 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
 @media(max-width:700px){.zk-slide{width:74vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+/* スタジオ裏紙：紙が裏返ってスタジオ名が出てくる */
+.zk-ura{display:flex;gap:48px;align-items:center}
+.zk-ura-card{flex:0 0 auto;width:280px;max-width:72vw;aspect-ratio:1/1.414;perspective:1400px;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+.zk-ura-in{position:relative;display:block;width:100%;height:100%;transition:transform 1.3s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.zk-ura-card.flip .zk-ura-in{transform:rotateY(180deg)}
+.zk-ura-f,.zk-ura-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px;box-shadow:0 12px 32px #0009}
+.zk-ura-f{background:#f7f7f5;padding:12% 10%;box-sizing:border-box;display:flex;flex-direction:column;gap:9%}
+.zk-ura-f i{display:block;height:7px;background:#d2d2d0;border-radius:2px}
+.zk-ura-f i:first-child{width:55%;height:12px;background:#9a9a98;margin:0 auto 6%}
+.zk-ura-f i:nth-child(3n){width:70%}.zk-ura-f i:nth-child(4n){width:85%}
+.zk-ura-b{transform:rotateY(180deg);background:#f1ebdd;color:#1d1a16;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:"Noto Serif JP",serif;outline:1px solid #1d1a1640;outline-offset:-14px}
+.zk-ura-b b{writing-mode:vertical-rl;font-size:36px;font-weight:900;letter-spacing:.14em;line-height:1}
+.zk-ura-b small{font-size:11px;letter-spacing:.35em;font-weight:700;color:#5a5348}
+.zk-ura-b em{font-style:normal;font-size:12px;letter-spacing:.2em;color:#5a5348}
+.zk-ura-hint{display:block;text-align:center;font-size:12px;color:#888;margin-top:12px}
+.zk-ura-txt{flex:1}
+.zk-ura-lead{font-family:"Noto Serif JP",serif;font-size:clamp(22px,3vw,30px);font-weight:900;margin:0 0 20px;line-height:1.5}
+.zk-ura-txt p{line-height:1.9;color:#ccc;margin:0 0 14px}
+@media(max-width:700px){.zk-ura{flex-direction:column;gap:28px}}
+@media(prefers-reduced-motion:reduce){.zk-ura-in{transition:none}}
 /* 読み込み中の砂時計 */
 #zk-loader{position:fixed;inset:0;z-index:9999;background:#2b2b2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease,visibility .5s}
 #zk-loader.done{opacity:0;visibility:hidden}
@@ -148,7 +168,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 </div>
 <header class="zk-head">
   <a class="zk-logo" href="#zk-top"><img src="logo-white.png" alt="やくたたずざき"></a>
-  <nav class="zk-nav"><a href="#works" data-i18n="manga">漫画</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメーション</a><a href="#about" data-i18n="about">自己紹介</a><a href="#plans" data-i18n="work">お仕事</a><a href="#sns" data-i18n="sns">SNS</a></nav>
+  <nav class="zk-nav"><a href="#uragami" data-i18n="ura">スタジオ裏紙</a><a href="#works" data-i18n="manga">漫画</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメーション</a><a href="#about" data-i18n="about">自己紹介</a><a href="#plans" data-i18n="work">お仕事</a><a href="#sns" data-i18n="sns">SNS</a></nav>
   <a class="zk-cta" href="#plans" data-i18n="cta">お仕事を依頼する</a>
 </header>
 
@@ -160,6 +180,23 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
+
+<section class="zk-sec" id="uragami"><h2 data-i18n="ura">スタジオ裏紙</h2><div class="zk-ura">
+  <div>
+    <button type="button" class="zk-ura-card" id="zk-ura-card" aria-label="紙を裏返す">
+      <span class="zk-ura-in">
+        <span class="zk-ura-f" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="zk-ura-b"><b>スタジオ裏紙</b><small>STUDIO URAGAMI</small><em data-i18n="ura_genre">イラスト・アニメ・漫画</em></span>
+      </span>
+    </button>
+    <span class="zk-ura-hint" data-i18n="ura_hint">タップで裏返す</span>
+  </div>
+  <div class="zk-ura-txt">
+    <p class="zk-ura-lead" data-i18n="ura_lead">世の中、不幸ばかりじゃない。</p>
+    <p data-i18n="ura_p1">どんな紙も、裏返せばまっさらな画用紙になる。スタジオ裏紙は、やくたたずざきが一人で、AIの力も借りながらイラスト・アニメ・漫画をつくる創作スタジオです。</p>
+    <p data-i18n="ura_p2">平凡で、特別な技術がなくても、思いを形にして届けられる時代になりました。しんどい毎日を送っている人が、くすっと笑って「生きてていいんだぜ」と思えるような作品を目指しています。</p>
+  </div>
+</div></section>
 
 <section class="zk-sec" id="works"><h2 data-i18n="manga">漫画</h2><div class="zk-grid">
   <a class="zk-card" href="#works"><img src="nakamura_hyoushi.jpg" alt="陰キャ少女ナカムラ"><span>陰キャ少女ナカムラ</span></a>
@@ -279,6 +316,12 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 <script>
 (function(){
   var T={
+    ura:{en:"Studio Uragami",zh:"裏纸工作室",ko:"스튜디오 우라가미"},
+    ura_genre:{en:"Illustration · Animation · Manga",zh:"插画・动画・漫画",ko:"일러스트・애니메이션・만화"},
+    ura_hint:{en:"Tap to flip",zh:"点击翻面",ko:"탭해서 뒤집기"},
+    ura_lead:{en:"The world isn't all misfortune.",zh:"这世界，并不只有不幸。",ko:"세상에 불행만 있는 건 아니야."},
+    ura_p1:{en:"Turn any sheet of paper over, and it becomes a blank canvas. Studio Uragami (\"the back of the paper\") is a one-person creative studio where Yakutatazuzaki makes illustrations, animation and manga, with a little help from AI.",zh:"任何一张纸，翻过来都是一张白纸。裏纸工作室是やくたたずざき一个人、借助AI的力量创作插画、动画和漫画的工作室。",ko:"어떤 종이든 뒤집으면 새하얀 도화지가 됩니다. 스튜디오 우라가미(이면지)는 やくたたずざき가 혼자서, AI의 힘도 빌려 일러스트・애니메이션・만화를 만드는 창작 스튜디오입니다."},
+    ura_p2:{en:"Today, even an ordinary person without special skills can turn feelings into something to share. I want to make work that helps people going through hard days crack a smile and feel, \"It's okay to be alive.\"",zh:"如今，即使平凡、没有特别的技术，也能把心意化为作品传递出去。希望创作出能让每天过得辛苦的人会心一笑、觉得“活着也没关系”的作品。",ko:"평범하고 특별한 기술이 없어도 마음을 작품으로 전할 수 있는 시대가 되었습니다. 힘든 하루하루를 보내는 사람이 피식 웃으며 ‘살아 있어도 괜찮아’라고 느낄 수 있는 작품을 목표로 합니다."},
     manga:{en:"Manga",zh:"漫画",ko:"만화"},
     illust:{en:"Illustration",zh:"插画",ko:"일러스트"},
     illust_h:{en:"Illustration",zh:"插画",ko:"일러스트"},
@@ -334,6 +377,10 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   var secs=document.querySelectorAll('.zk-sec');
   for(var i=0;i<secs.length;i++){
     var sec=secs[i];
+    if(sec.id==='uragami'){
+      add(sec.querySelector('h2'),'rv-l',0); add(sec.querySelector('.zk-ura > div'),'',0.1);
+      var ps=sec.querySelectorAll('.zk-ura-txt p'); for(var q=0;q<ps.length;q++)add(ps[q],'rv-r',0.5+q*0.25); continue;
+    }
     if(sec.classList.contains('zk-about')){
       add(sec.querySelector('img'),'rv-l',0); add(sec.querySelector('div'),'rv-r',0.15); continue;
     }
@@ -342,9 +389,12 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
     for(var j=0;j<items.length;j++)add(items[j],'',0.1+j*0.08);
   }
   add(document.querySelector('.zk-foot .zk-cols'),'',0);
-  if(!('IntersectionObserver' in window)){for(var k=0;k<list.length;k++)list[k].classList.add('in'); return;}
+  var uc=document.getElementById('zk-ura-card');
+  if(uc)uc.addEventListener('click',function(){uc.classList.toggle('flip');});
+  if(!('IntersectionObserver' in window)){for(var k=0;k<list.length;k++)list[k].classList.add('in'); if(uc)uc.classList.add('flip'); return;}
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}});
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);
+      var c=en.target.querySelector&&en.target.querySelector('.zk-ura-card'); if(c)setTimeout(function(){c.classList.add('flip');},1100);}});
   },{rootMargin:'0px 0px -8% 0px',threshold:0.1});
   function startIO(){list.forEach(function(el){io.observe(el);});}
   if(window.zkReady)startIO(); else window.addEventListener('zk-ready',startIO);
