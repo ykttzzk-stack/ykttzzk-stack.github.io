@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタジオウラガミについて｜やくたたずざき</title>
+<meta name="description" content="スタジオウラガミは、やくたたずざきがAIの力を借りながら、働きながら一人でイラスト・アニメ・マンガをつくる活動の場です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&amp;display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#2b2b2f;--panel:#3a3a3f;--text:#eee;--muted:#aaa;--accent:#e0457b;--line:#4a4a50}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8}
+  a{color:var(--accent)}
+  header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+  header img{height:34px;width:auto;display:block}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;margin:48px 0 6px;border-left:6px solid var(--accent);padding-left:12px;line-height:1.3}
+  .en{color:var(--muted);font-size:13px;letter-spacing:.15em;margin:0 0 24px 18px}
+  .lead{color:#ccc;margin:0 0 28px}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+  .row{margin-bottom:22px}
+  label{display:block;font-weight:bold;margin-bottom:6px}
+  label small{font-weight:normal;color:var(--muted);margin-left:6px;font-size:12px}
+  .req{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  .opt{display:inline-block;background:#555;color:#ddd;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #555;background:#232327;color:var(--text);font-size:16px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0457b33}
+  textarea{min-height:200px;resize:vertical;line-height:1.7}
+  .err{color:#ff7a9c;font-size:13px;margin-top:4px;display:none}
+  .row.bad .err{display:block}
+  .row.bad input,.row.bad textarea{border-color:#ff7a9c}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  .note.ng{color:#ff7a9c}
+  button{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;transition:transform .2s,filter .2s}
+  button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .note{color:var(--muted);font-size:13px;margin:14px 0 0;text-align:center}
+  .done{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:24px;margin-top:20px}
+  .done.show{display:block}
+  .done p{margin:0 0 8px}
+  footer{padding:48px 20px 32px;color:#666;font-size:12px;text-align:center}
+  .doc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 30px}
+  .doc h2{font-size:18px;margin:28px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+  .doc h2:first-child{margin-top:0}
+  .doc p,.doc li{color:#ddd}
+  .doc ul{padding-left:1.4em;margin:6px 0}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line);line-height:1.7}
+  tr:last-child th,tr:last-child td{border-bottom:0}
+  th{width:30%;background:#333338;font-weight:bold;white-space:nowrap}
+  td{color:#ddd}
+  .date{color:var(--muted);font-size:13px;margin-top:20px;text-align:right}
+  @media(max-width:600px){th,td{display:block;width:auto}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}}
+  .ura-hero{text-align:center;margin:48px 0 36px}
+  .ura-hero img{width:100%;max-width:620px;height:auto}
+  .ura-genre{color:var(--muted);letter-spacing:.5em;font-size:13px;margin:14px 0 0}
+  .ura-catch{font-family:"Noto Serif JP",serif;font-weight:900;color:var(--accent);font-size:clamp(24px,5vw,32px);letter-spacing:.25em;text-align:center;margin:0 0 32px}
+  .ura-body p{color:#ddd;line-height:2;margin:0 0 18px}
+  .ura-origin{margin:44px 0 0;padding:28px 0 0;border-top:1px solid #ffffff22;text-align:center}
+  .ura-origin h2{font-size:13px;letter-spacing:.4em;color:var(--accent);margin:0 0 16px}
+  .ura-origin p{font-family:"Noto Serif JP",serif;color:#ddd;font-size:16px;line-height:2;margin:0 0 4px}
+  .ura-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:48px 0 0}
+  .ura-links a{display:inline-block;padding:10px 26px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:bold}
+  .ura-links a.fill{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
+  <a class="back" href="./">← トップへ戻る</a>
+</header>
+<main>
+  <div class="ura-hero">
+    <img src="uragami/logo-color.png" alt="STUDIO ウラガミ">
+    <p class="ura-genre">イラスト・アニメ・マンガ</p>
+  </div>
+  <p class="ura-catch">一人で、魅せる。</p>
+  <div class="ura-body">
+    <p>仕事や家庭があると、創作の時間はなかなか取れません。かといって仕事を辞めれば、収入の不安がつきまといます。でも今は、AIの力を借りれば、働きながらでも一人でイラストもアニメもマンガもつくれる時代になりました。</p>
+    <p>スタジオウラガミは、時間とお金のバランスをとりながら、ゆくゆくはゲームづくりにも挑戦していく、やくたたずざきの活動の場です。</p>
+  </div>
+  <div class="ura-origin">
+    <h2>ウラガミの由来</h2>
+    <p>表では働きながら、裏では創作する。そんな活動の場所だから、ウラガミ。</p>
+    <p>「ガミ」には、紙と神、二つの意味を込めています。</p>
+    <p>一枚の紙から始まった創作に、いつか神が宿るように。</p>
+  </div>
+  <div class="ura-links">
+    <a href="./#illust">作品を見る</a>
+    <a class="fill" href="contact.html">お仕事・ご相談はこちら</a>
+  </div>
+</main>
+<footer>© 2026 やくたたずざき</footer>
+</body>
+</html>
