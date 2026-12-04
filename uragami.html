@@ -6,7 +6,7 @@
 <title>スタジオウラガミについて｜やくたたずざき</title>
 <meta name="description" content="スタジオウラガミは、やくたたずざきがAIの力を借りながら、働きながら一人でイラスト・アニメ・マンガをつくる活動の場です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
   :root{--bg:#2b2b2f;--panel:#3a3a3f;--text:#eee;--muted:#aaa;--accent:#e0457b;--line:#4a4a50}
   *{box-sizing:border-box}
@@ -64,34 +64,62 @@
   .ura-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:48px 0 0}
   .ura-links a{display:inline-block;padding:10px 26px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:bold}
   .ura-links a.fill{background:var(--accent);color:#fff}
+  html[lang=zh] body{font-family:"Noto Sans SC",sans-serif}
+  html[lang=ko] body{font-family:"Noto Sans KR",sans-serif}
+  html:not([lang=ja]) .ura-catch,html:not([lang=ja]) .ura-genre,html:not([lang=ja]) .ura-origin h2{letter-spacing:.06em}
 </style>
 </head>
 <body>
 <header>
   <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
-  <a class="back" href="./">← トップへ戻る</a>
+  <a class="back" href="./" data-i18n="back">← トップへ戻る</a>
 </header>
 <main>
   <div class="ura-hero">
     <img src="uragami/logo-color.png" alt="STUDIO ウラガミ">
-    <p class="ura-genre">イラスト・アニメ・マンガ</p>
+    <p class="ura-genre" data-i18n="ura_genre">イラスト・アニメ・マンガ</p>
   </div>
-  <p class="ura-catch">一人で、魅せる。</p>
+  <p class="ura-catch" data-i18n="ura_catch">一人で、魅せる。</p>
   <div class="ura-body">
-    <p>仕事や家庭があると、創作の時間はなかなか取れません。かといって仕事を辞めれば、収入の不安がつきまといます。でも今は、AIの力を借りれば、働きながらでも一人でイラストもアニメもマンガもつくれる時代になりました。</p>
-    <p>スタジオウラガミは、時間とお金のバランスをとりながら、ゆくゆくはゲームづくりにも挑戦していく、やくたたずざきの活動の場です。</p>
+    <p data-i18n="ura_p1">仕事や家庭があると、創作の時間はなかなか取れません。かといって仕事を辞めれば、収入の不安がつきまといます。でも今は、AIの力を借りれば、働きながらでも一人でイラストもアニメもマンガもつくれる時代になりました。</p>
+    <p data-i18n="ura_p2">スタジオウラガミは、時間とお金のバランスをとりながら、ゆくゆくはゲームづくりにも挑戦していく、やくたたずざきの活動の場です。</p>
   </div>
   <div class="ura-origin">
-    <h2>ウラガミの由来</h2>
-    <p>表では働きながら、裏では創作する。そんな活動の場所だから、ウラガミ。</p>
-    <p>「ガミ」には、紙と神、二つの意味を込めています。</p>
-    <p>一枚の紙から始まった創作に、いつか神が宿るように。</p>
+    <h2 data-i18n="ura_o_ttl">ウラガミの由来</h2>
+    <p data-i18n="ura_o1">表では働きながら、裏では創作する。そんな活動の場所だから、ウラガミ。</p>
+    <p data-i18n="ura_o2">「ガミ」には、紙と神、二つの意味を込めています。</p>
+    <p data-i18n="ura_o3">一枚の紙から始まった創作に、いつか神が宿るように。</p>
   </div>
   <div class="ura-links">
-    <a href="./#illust">作品を見る</a>
-    <a class="fill" href="contact.html">お仕事・ご相談はこちら</a>
+    <a href="./#illust" data-i18n="works">作品を見る</a>
+    <a class="fill" href="contact.html" data-i18n="contact">お仕事・ご相談はこちら</a>
   </div>
 </main>
 <footer>© 2026 やくたたずざき</footer>
+<script>
+(function(){
+  /* トップページで選んだ言語（ブラウザに保存されたもの）に合わせて表示を切り替える */
+  var l='ja'; try{l=localStorage.getItem('zk-lang')||'ja';}catch(e){}
+  if(l==='ja')return;
+  var T={
+    ura_genre:{en:"Illustration · Animation · Manga",zh:"插画・动画・漫画",ko:"일러스트・애니메이션・만화"},
+    ura_catch:{en:"One creator. Made to captivate.",zh:"一个人，也能打动人心。",ko:"혼자서, 사로잡는다."},
+    ura_p1:{en:"With a job and a family, it's hard to find time to create. But quit your job, and money worries follow you everywhere. Today, though, with a little help from AI, one person can make illustrations, animation and manga while still working.",zh:"有了工作和家庭，就很难挤出时间创作。可是辞掉工作，收入又让人不安。不过如今，借助AI的力量，即使一边工作，也能一个人创作插画、动画和漫画了。",ko:"일과 가정이 있으면 창작할 시간을 내기가 쉽지 않습니다. 그렇다고 일을 그만두면 수입에 대한 불안이 따라다닙니다. 하지만 지금은 AI의 힘을 빌리면, 일하면서도 혼자서 일러스트도 애니메이션도 만화도 만들 수 있는 시대가 되었습니다."},
+    ura_p2:{en:"Studio Uragami is where Yakutatazuzaki creates, balancing time and money, with plans to take on game-making someday.",zh:"裏纸工作室，是やくたたずざき一边平衡时间与金钱、一边创作的地方，将来也想挑战制作游戏。",ko:"스튜디오 우라가미는 시간과 돈의 균형을 맞추며, 언젠가는 게임 만들기에도 도전해 갈 やくたたずざき의 활동 무대입니다."},
+    ura_o_ttl:{en:"Why \"Uragami\"",zh:"「ウラガミ」的由来",ko:"\"우라가미\"의 유래"},
+    ura_o1:{en:"Working on the front side, creating on the back side. A place for that kind of work: Uragami, \"the back of the paper.\"",zh:"表面上工作，背地里创作。这样的活动场所，就叫做ウラガミ（背面）。",ko:"겉으로는 일하고, 뒤에서는 창작한다. 그런 활동의 장소라서 우라가미(뒷면)입니다."},
+    ura_o2:{en:"\"Gami\" carries two meanings: paper (kami) and god (kami).",zh:"「ガミ」包含纸（kami）与神（kami）两层含义。",ko:"\"가미\"에는 종이(가미)와 신(가미), 두 가지 의미를 담았습니다."},
+    ura_o3:{en:"May a creation that began on a single sheet of paper one day be touched by something divine.",zh:"愿从一张纸开始的创作，终有一天能有神灵栖宿。",ko:"한 장의 종이에서 시작된 창작에 언젠가 신이 깃들기를."},
+    back:{en:"← Back to top",zh:"← 返回首页",ko:"← 처음으로"},
+    works:{en:"See works",zh:"查看作品",ko:"작품 보기"},
+    contact:{en:"Work &amp; other inquiries",zh:"工作委托・咨询",ko:"작업 의뢰・문의"}
+  };
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){var t=T[els[i].getAttribute('data-i18n')]; if(t&&t[l]!==undefined)els[i].innerHTML=t[l];}
+  document.documentElement.lang=l;
+  var titles={en:'About Studio Uragami | Yakutatazuzaki',zh:'关于裏纸工作室｜やくたたずざき',ko:'스튜디오 우라가미 소개｜やくたたずざき'};
+  if(titles[l])document.title=titles[l];
+})();
+</script>
 </body>
 </html>
