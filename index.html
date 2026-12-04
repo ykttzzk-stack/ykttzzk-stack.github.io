@@ -208,7 +208,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   var track=document.getElementById('zk-track');
   var n=track.children.length;
   track.innerHTML+=track.innerHTML;
-  var x=0, speed=0.5, cur=speed, dragging=false, startX=0, startOff=0, moved=0, target=null;
+  var x=0, speed=0.7, cur=speed, dragging=false, startX=0, startOff=0, moved=0, target=null;
   /* 電車みたいに右の画面外から入ってきて、止まって、ゆっくり動き出す */
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var entering=!reduce, enterT0=null, enterDur=2200, fromX=0, pauseUntil=0;
@@ -222,8 +222,9 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
       if(enterT0===null){enterT0=now; fromX=hero.clientWidth;}
       var p=Math.min(1,(now-enterT0)/enterDur);
       var e=1-Math.pow(1-p,4); /* だんだんブレーキをかけて停車 */
-      x=fromX*(1-e);
-      if(p>=1){entering=false; x=0; pauseUntil=now+800;}
+      var el=Math.min(now-enterT0,enterDur);
+      x=fromX*(1-e)-speed*60*el/1000; /* 減速しながら、止まらずにそのまま流れる速さへつなぐ */
+      if(p>=1){entering=false; cur=speed; pauseUntil=now;}
     }
     else if(target!==null){x+=(target-x)*0.12; if(Math.abs(target-x)<0.5){x=target;target=null;}}
     else if(!dragging && now>=pauseUntil){cur+=(speed-cur)*0.015; x-=cur;} /* ゆっくり加速して発車 */
