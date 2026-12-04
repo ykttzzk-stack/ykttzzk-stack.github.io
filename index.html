@@ -93,8 +93,18 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-plan{background:#3a3a3f;border:1px solid #4a4a50;border-radius:8px;padding:24px}
 .zk-plan h3{margin:0 0 8px}
 .zk-price{color:#e0457b;font-weight:bold}
-.zk-sns div{display:flex;gap:16px;flex-wrap:wrap}
-.zk-sns a{border:1px solid #555;padding:10px 24px;border-radius:999px}
+.zk-sns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.zk-sns-grid a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/3;padding:22px;border-radius:12px;overflow:hidden;box-sizing:border-box;color:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,opacity .9s ease,border-color .2s;box-shadow:0 6px 18px #0006}
+.zk-sns-grid a:hover{transform:translateY(-6px);box-shadow:0 14px 28px #000a}
+.zk-sns-grid a.rv:not(.in){transform:translateY(40px)}
+.zk-sns-grid .sns-x{background:#0d0d0f;border:1px solid #444}
+.zk-sns-grid .sns-ig{background:linear-gradient(135deg,#f9a03f,#e1306c 50%,#833ab4)}
+.zk-sns-grid .sns-yt{background:#d3201c}
+.zk-sns-grid b{font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:.02em;line-height:1.1}
+.zk-sns-grid small{display:block;margin:6px 0 14px;font-size:14px;opacity:.85}
+.zk-sns-grid em{font-style:normal;font-size:13px;font-weight:bold;opacity:.95}
+.zk-sns-grid a::before{content:attr(data-big);position:absolute;right:-6px;top:-18px;font-size:120px;font-weight:900;opacity:.12;line-height:1}
+@media(max-width:700px){.zk-sns-grid{grid-template-columns:1fr}.zk-sns-grid a{aspect-ratio:auto;min-height:130px}}
 .zk-foot{background:#222226;border-top:1px solid #444;padding:40px 4% 20px;text-align:center}
 .zk-cols{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;text-align:left;margin-bottom:24px}
 .zk-cols h4{margin:0 0 8px;color:#fff}
@@ -102,6 +112,13 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-top{display:inline-block;margin-bottom:12px;color:#aaa}
 .zk-copy{color:#666;font-size:12px}
 @media(max-width:700px){.zk-slide{width:74vw}.zk-grid{grid-template-columns:repeat(2,1fr)}.zk-plans{grid-template-columns:1fr}.zk-gallery{grid-template-columns:repeat(3,1fr)}.zk-about,.zk-anime{flex-direction:column}.zk-anime img{max-width:70%}.zk-about img{max-width:60%}}
+/* お知らせ（Information） */
+.zk-info ul{list-style:none;margin:0;padding:0;border-top:1px solid #444}
+.zk-info li{display:flex;gap:24px;align-items:baseline;padding:16px 6px;border-bottom:1px solid #444}
+.zk-info time{flex:0 0 auto;font-size:14px;color:#e0457b;font-weight:bold;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.zk-info a,.zk-info span{color:#ddd;line-height:1.6}
+.zk-info a:hover{color:#e0457b}
+@media(max-width:700px){.zk-info li{flex-direction:column;gap:4px}}
 /* スタジオ裏紙：紙が裏返ってスタジオ名が出てくる */
 .zk-ura{display:flex;gap:48px;align-items:center}
 .zk-ura-card{flex:0 0 auto;width:280px;max-width:72vw;aspect-ratio:1/1.414;perspective:1400px;cursor:pointer;background:none;border:0;padding:0;color:inherit}
@@ -181,6 +198,13 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
 
+<section class="zk-sec zk-info" id="info"><h2>Information</h2><ul>
+  <li><time datetime="2026-12-04">2026.12.04</time><a href="#uragami" data-i18n="n1">「スタジオ裏紙」のコーナーを公開しました</a></li>
+  <li><time datetime="2026-12-03">2026.12.03</time><a href="anime-method/" data-i18n="n2">「AIでアニメを作る方法」のページを公開しました</a></li>
+  <li><time datetime="2026-12-03">2026.12.03</time><a href="#illust" data-i18n="n3">イラスト「踏切」を公開しました</a></li>
+  <li><time datetime="2026-11-25">2026.11.25</time><span data-i18n="n4">サイトを開設しました</span></li>
+</ul></section>
+
 <section class="zk-sec" id="uragami"><h2 data-i18n="ura">スタジオ裏紙</h2><div class="zk-ura">
   <div>
     <button type="button" class="zk-ura-card" id="zk-ura-card" aria-label="紙を裏返す">
@@ -231,8 +255,10 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
   <div class="zk-plan"><h3 data-i18n="p2_h">Webサイト制作</h3><p data-i18n="p2_p">個人・小規模事業向けのサイト制作</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn" href="お問い合わせフォームのURL" data-i18n="consult">相談する</a></div>
 </div></section>
 
-<section class="zk-sec zk-sns" id="sns"><h2 data-i18n="sns">SNS</h2><div>
-  <a href="https://www.youtube.com/@ykttzzk" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ykttzzk/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/ykttzzk" target="_blank" rel="noopener">X</a>
+<section class="zk-sec zk-sns" id="sns"><h2 data-i18n="sns">SNS</h2><div class="zk-sns-grid">
+  <a class="sns-x" data-big="X" href="https://x.com/ykttzzk" target="_blank" rel="noopener"><b>X</b><small>@ykttzzk</small><em data-i18n="sns_follow">フォローする →</em></a>
+  <a class="sns-ig" data-big="IG" href="https://www.instagram.com/ykttzzk/" target="_blank" rel="noopener"><b>Instagram</b><small>@ykttzzk</small><em data-i18n="sns_follow">フォローする →</em></a>
+  <a class="sns-yt" data-big="▶" href="https://www.youtube.com/@ykttzzk" target="_blank" rel="noopener"><b>YouTube</b><small>@ykttzzk</small><em data-i18n="sns_yt">チャンネルを見る →</em></a>
 </div></section>
 
 <footer class="zk-foot">
@@ -322,6 +348,12 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
     ura_lead:{en:"The world isn't all misfortune.",zh:"这世界，并不只有不幸。",ko:"세상에 불행만 있는 건 아니야."},
     ura_p1:{en:"Turn any sheet of paper over, and it becomes a blank canvas. Studio Uragami (\"the back of the paper\") is a one-person creative studio where Yakutatazuzaki makes illustrations, animation and manga, with a little help from AI.",zh:"任何一张纸，翻过来都是一张白纸。裏纸工作室是やくたたずざき一个人、借助AI的力量创作插画、动画和漫画的工作室。",ko:"어떤 종이든 뒤집으면 새하얀 도화지가 됩니다. 스튜디오 우라가미(이면지)는 やくたたずざき가 혼자서, AI의 힘도 빌려 일러스트・애니메이션・만화를 만드는 창작 스튜디오입니다."},
     ura_p2:{en:"Today, even an ordinary person without special skills can turn feelings into something to share. I want to make work that helps people going through hard days crack a smile and feel, \"It's okay to be alive.\"",zh:"如今，即使平凡、没有特别的技术，也能把心意化为作品传递出去。希望创作出能让每天过得辛苦的人会心一笑、觉得“活着也没关系”的作品。",ko:"평범하고 특별한 기술이 없어도 마음을 작품으로 전할 수 있는 시대가 되었습니다. 힘든 하루하루를 보내는 사람이 피식 웃으며 ‘살아 있어도 괜찮아’라고 느낄 수 있는 작품을 목표로 합니다."},
+    n1:{en:"The \"Studio Uragami\" section is now open",zh:"“裏纸工作室”专区已上线",ko:"‘스튜디오 우라가미’ 코너를 공개했습니다"},
+    n2:{en:"Published \"How I Make Animation with AI\"",zh:"发布了“用AI制作动画的方法”页面",ko:"‘AI로 애니메이션을 만드는 방법’ 페이지를 공개했습니다"},
+    n3:{en:"New illustration: \"Railroad Crossing\"",zh:"发布了插画《道口》",ko:"일러스트 ‘건널목’을 공개했습니다"},
+    n4:{en:"This website has launched",zh:"网站正式开通",ko:"사이트를 개설했습니다"},
+    sns_follow:{en:"Follow →",zh:"关注 →",ko:"팔로우 →"},
+    sns_yt:{en:"Visit channel →",zh:"查看频道 →",ko:"채널 보기 →"},
     manga:{en:"Manga",zh:"漫画",ko:"만화"},
     illust:{en:"Illustration",zh:"插画",ko:"일러스트"},
     illust_h:{en:"Illustration",zh:"插画",ko:"일러스트"},
@@ -385,7 +417,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-use
       add(sec.querySelector('img'),'rv-l',0); add(sec.querySelector('div'),'rv-r',0.15); continue;
     }
     add(sec.querySelector('h2'),'rv-l',0);
-    var items=sec.querySelectorAll('.zk-card,.zk-gallery img,.zk-anime,.zk-plan,.zk-sns a');
+    var items=sec.querySelectorAll('.zk-card,.zk-gallery img,.zk-anime,.zk-plan,.zk-sns-grid a,.zk-info li');
     for(var j=0;j<items.length;j++)add(items[j],'',0.1+j*0.08);
   }
   add(document.querySelector('.zk-foot .zk-cols'),'',0);
