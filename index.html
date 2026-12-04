@@ -220,7 +220,7 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
   <nav class="zk-nav"><a href="#uragami" data-i18n="ura">スタジオウラガミ</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメ</a><a href="#works" data-i18n="manga">マンガ</a><a href="#about" data-i18n="about">自己紹介</a><a href="#plans" data-i18n="work">お仕事</a><a href="#sns" data-i18n="sns">SNS</a></nav>
   <a class="zk-cta" href="#plans" data-i18n="cta">お仕事を依頼する</a>
 </header>
-<a class="zk-fab" id="zk-fab" href="contact.html" data-i18n="fab">お仕事<br>その他<br>ご相談は<br>こちら</a>
+<a class="zk-fab show" id="zk-fab" href="contact.html" data-i18n="fab">お仕事<br>その他<br>ご相談は<br>こちら</a>
 
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
@@ -467,18 +467,6 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
   if(document.readyState==='complete')loaded(); else window.addEventListener('load',loaded);
   setTimeout(loaded,8000); /* 通信が遅くても8秒で先へ進む */
   requestAnimationFrame(step);
-})();
-</script>
-<script>
-(function(){
-  /* 丸いボタン：大バナーを過ぎたら出す。ご依頼プランが見えている間は引っ込める */
-  var b=document.getElementById('zk-fab'), plans=document.getElementById('plans'); if(!b)return;
-  var plansIn=false;
-  function upd(){ b.classList.toggle('show', window.scrollY>400 && !plansIn); }
-  if('IntersectionObserver' in window && plans){
-    new IntersectionObserver(function(es){ plansIn=es[0].isIntersecting; upd(); },{threshold:0.2}).observe(plans);
-  }
-  window.addEventListener('scroll',upd,{passive:true}); upd();
 })();
 </script>
 <script>
