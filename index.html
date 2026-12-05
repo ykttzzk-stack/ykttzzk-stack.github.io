@@ -92,6 +92,7 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 25%;border-radius:6px;display:block;background:#111}
 .zk-anime{display:flex;gap:28px;align-items:center;background:#3a3a3f;border:1px solid #4a4a50;border-radius:8px;padding:20px;transition:border-color .2s}
 .zk-anime:hover{border-color:#e0457b}
+.zk-anime+.zk-anime{margin-top:16px}
 .zk-anime img{width:200px;max-width:40%;background:#fff;border-radius:6px;display:block}
 .zk-anime h3{margin:0 0 8px;font-size:20px}
 .zk-anime p{margin:0 0 12px;color:#ccc;line-height:1.7}
@@ -232,6 +233,7 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 <div class="zk-dots" id="zk-dots"></div>
 
 <section class="zk-sec zk-info" id="info"><h2>Information</h2><ul>
+  <li><time datetime="2026-12-05">2026.12.05</time><a href="logo-motion/" data-i18n="n0">タイトルロゴアニメーションを作成しました</a></li>
   <li><time datetime="2026-12-04">2026.12.04</time><a href="#uragami" data-i18n="n1">「スタジオウラガミ」のコーナーを公開しました</a></li>
   <li><time datetime="2026-12-03">2026.12.03</time><a href="anime-method/" data-i18n="n2">「AIでアニメを作る方法」のページを公開しました</a></li>
   <li><time datetime="2026-12-03">2026.12.03</time><a href="#illust" data-i18n="n3">イラスト「踏切」を公開しました</a></li>
@@ -259,6 +261,10 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 </div></section>
 
 <section class="zk-sec" id="anime"><h2 data-i18n="anime">アニメ</h2>
+  <a class="zk-anime" href="logo-motion/">
+    <img src="logo-motion/poster.jpg" alt="地面に突き刺さった金属の「やくたたずざき」の文字">
+    <div><h3 data-i18n="lm_h">タイトルロゴアニメーション</h3><p data-i18n="lm_p">「やくたたずざき」の文字が荒れた大地に突き刺さるロゴアニメーションを、AIとBlenderで作りました。ver.0から完成までの変遷も見られます。</p><span class="zk-more" data-i18n="watch">動画を見る →</span></div>
+  </a>
   <a class="zk-anime" href="anime-method/">
     <img src="anime-method/janken.gif" alt="グー、チョキ、パーと動く手のアニメ">
     <div><h3 data-i18n="ai_h">AIでアニメを作る方法</h3><p data-i18n="ai_p">手描きのラフ2枚から、AI（Claude）を使って手が動くアニメを作るまでの手順を紹介しています。</p><span class="zk-more" data-i18n="more">見てみる →</span></div>
@@ -374,6 +380,10 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
     ura_p1:{en:"With a job and a family, it's hard to find time to create. But quit your job, and money worries follow you everywhere. Today, though, with a little help from AI, one person can make illustrations, animation and manga while still working.",zh:"有了工作和家庭，就很难挤出时间创作。可是辞掉工作，收入又让人不安。不过如今，借助AI的力量，即使一边工作，也能一个人创作插画、动画和漫画了。",ko:"일과 가정이 있으면 창작할 시간을 내기가 쉽지 않습니다. 그렇다고 일을 그만두면 수입에 대한 불안이 따라다닙니다. 하지만 지금은 AI의 힘을 빌리면, 일하면서도 혼자서 일러스트도 애니메이션도 만화도 만들 수 있는 시대가 되었습니다."},
     ura_p2:{en:"Studio Uragami is where Yakutatazuzaki creates, balancing time and money, with plans to take on game-making someday.",zh:"裏纸工作室，是やくたたずざき一边平衡时间与金钱、一边创作的地方，将来也想挑战制作游戏。",ko:"스튜디오 우라가미는 시간과 돈의 균형을 맞추며, 언젠가는 게임 만들기에도 도전해 갈 やくたたずざき의 활동 무대입니다."},
     n1:{en:"The \"Studio Uragami\" section is now open",zh:"“裏纸工作室”专区已上线",ko:"‘스튜디오 우라가미’ 코너를 공개했습니다"},
+    n0:{en:"Made a title logo animation",zh:"制作了标题标志动画",ko:"타이틀 로고 애니메이션을 만들었습니다"},
+    lm_h:{en:"Title Logo Animation",zh:"标题标志动画",ko:"타이틀 로고 애니메이션"},
+    lm_p:{en:"A logo animation of \"Yakutatazuzaki\" slamming into the wasteland, made with AI and Blender. You can also watch how it evolved from ver.0 to the final cut.",zh:"用AI和Blender制作了“やくたたずざき”文字砸进荒野的标志动画。还可以看到从ver.0到完成版的演变过程。",ko:"‘やくたたずざき’ 글자가 황야에 꽂히는 로고 애니메이션을 AI와 Blender로 만들었습니다. ver.0부터 완성까지의 변천도 볼 수 있습니다."},
+    watch:{en:"Watch the video →",zh:"观看视频 →",ko:"영상 보기 →"},
     n2:{en:"Published \"How I Make Animation with AI\"",zh:"发布了“用AI制作动画的方法”页面",ko:"‘AI로 애니메이션을 만드는 방법’ 페이지를 공개했습니다"},
     n3:{en:"New illustration: \"Railroad Crossing\"",zh:"发布了插画《道口》",ko:"일러스트 ‘건널목’을 공개했습니다"},
     n4:{en:"This website has launched",zh:"网站正式开通",ko:"사이트를 개설했습니다"},
