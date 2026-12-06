@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご依頼の流れ｜やくたたずざき</title>
+<meta name="description" content="やくたたずざきへのお仕事のご依頼の流れ。ご相談からお見積もり、お支払い、納品まで。">
+<style>
+  :root{--bg:#2b2b2f;--panel:#3a3a3f;--text:#eee;--muted:#aaa;--accent:#e0457b;--line:#4a4a50}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;line-height:1.8}
+  a{color:var(--accent)}
+  header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}
+  header{padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+  header img{height:34px;width:auto;display:block}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;margin:48px 0 6px;border-left:6px solid var(--accent);padding-left:12px;line-height:1.3}
+  .en{color:var(--muted);font-size:13px;letter-spacing:.15em;margin:0 0 24px 18px}
+  .lead{color:#ccc;margin:0 0 28px}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+  .row{margin-bottom:22px}
+  label{display:block;font-weight:bold;margin-bottom:6px}
+  label small{font-weight:normal;color:var(--muted);margin-left:6px;font-size:12px}
+  .req{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  .opt{display:inline-block;background:#555;color:#ddd;font-size:11px;padding:0 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+  input,textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #555;background:#232327;color:var(--text);font-size:16px;font-family:inherit}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #e0457b33}
+  textarea{min-height:200px;resize:vertical;line-height:1.7}
+  .err{color:#ff7a9c;font-size:13px;margin-top:4px;display:none}
+  .row.bad .err{display:block}
+  .row.bad input,.row.bad textarea{border-color:#ff7a9c}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  .note.ng{color:#ff7a9c}
+  button{display:block;width:100%;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;transition:transform .2s,filter .2s}
+  button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .note{color:var(--muted);font-size:13px;margin:14px 0 0;text-align:center}
+  .done{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:24px;margin-top:20px}
+  .done.show{display:block}
+  .done p{margin:0 0 8px}
+  footer{padding:48px 20px 32px;color:#666;font-size:12px;text-align:center}
+  .refnote{display:none;color:var(--muted);font-size:12px;border:1px dashed #555;border-radius:6px;padding:8px 12px;margin:0 0 20px}
+  html[lang=zh] body{font-family:"Noto Sans SC",sans-serif}
+  html[lang=ko] body{font-family:"Noto Sans KR",sans-serif}
+  html:not([lang=ja]) th{white-space:normal}
+  html:not([lang=ja]) label small{display:none}
+.cs{background:#3a3a3f;border:1px dashed #e0457b;border-radius:10px;padding:28px;text-align:center;margin:8px 0}.cs b{display:block;font-size:26px;letter-spacing:.12em;color:#e0457b;margin-bottom:8px}.cs span{color:#ccc;font-size:14px}
+
+  .flow{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px;counter-reset:s}
+  .flow li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:6px}
+  .flow li:not(:nth-child(3n))::after{content:"";position:absolute;right:-24px;top:50%;width:0;height:0;border:9px solid transparent;border-left:12px solid var(--accent);transform:translateY(-50%)}
+  .flow .num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:bold;font-size:15px}
+  .flow h3{margin:4px 0 2px;font-size:17px}
+  .flow p{margin:0;color:#ccc;font-size:14px;line-height:1.7}
+  .notes{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:28px}
+  .notes h2{font-size:16px;margin:0 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+  .notes ul{margin:0;padding-left:1.3em;color:#ddd;font-size:14px}
+  .agree{display:flex;gap:12px;align-items:flex-start;background:#232327;border:1px solid #555;border-radius:10px;padding:16px 18px;cursor:pointer;margin-bottom:16px}
+  .agree input{width:22px;height:22px;flex:0 0 auto;margin-top:3px;accent-color:var(--accent)}
+  a.go{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;transition:filter .2s,opacity .2s}
+  a.go[aria-disabled=true]{background:#555;color:#999;pointer-events:none}
+  @media(max-width:760px){.flow{grid-template-columns:1fr;gap:26px}.flow li{flex-direction:row;align-items:flex-start;gap:14px}.flow li::after{display:none}.flow li:not(:last-child)::before{content:"";position:absolute;left:37px;bottom:-22px;border:8px solid transparent;border-top:11px solid var(--accent)}.flow .num{flex:0 0 auto}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <a href="./"><img src="logo-white.png" alt="やくたたずざき"></a>
+  <a class="back" href="./#plans" data-i18n="back">← トップへ戻る</a>
+</header>
+<main>
+  <h1 data-i18n="h1">ご依頼の流れ</h1>
+  <p class="en">HOW TO REQUEST</p>
+  <p class="refnote" data-i18n="refnote">このページは参考訳です。日本語版が優先されます。</p>
+  <p class="lead" data-i18n="lead">ご相談から納品までの流れです。お問い合わせの前に、ひととおりお読みください。</p>
+
+  <ol class="flow">
+    <li><span class="num">01</span><div><h3 data-i18n="s1h">ご相談</h3><p data-i18n="s1p">お問い合わせフォームから、作ってほしいものを教えてください。</p></div></li>
+    <li><span class="num">02</span><div><h3 data-i18n="s2h">ヒアリング</h3><p data-i18n="s2p">内容・納期・ご予算などを、メールで確認します。</p></div></li>
+    <li><span class="num">03</span><div><h3 data-i18n="s3h">お見積もり</h3><p data-i18n="s3p">金額と納期を書いたお見積もりをお送りします。</p></div></li>
+    <li><span class="num">04</span><div><h3 data-i18n="s4h">ご依頼確定・お支払い</h3><p data-i18n="s4p">お見積もりにご納得いただけたら、銀行振込で前払いをお願いします。</p></div></li>
+    <li><span class="num">05</span><div><h3 data-i18n="s5h">制作</h3><p data-i18n="s5p">ラフや途中経過をお見せしながら進めます。修正のご希望もここで。</p></div></li>
+    <li><span class="num">06</span><div><h3 data-i18n="s6h">納品</h3><p data-i18n="s6p">決めた納期に、データでお渡しします。</p></div></li>
+  </ol>
+
+  <div class="notes">
+    <h2 data-i18n="nh">あらかじめご了承ください</h2>
+    <ul>
+      <li data-i18n="n1">お支払いは銀行振込の前払いです。振込手数料はお客様のご負担となります。</li>
+      <li data-i18n="n2">制作に着手したあとのキャンセルは、それまでの作業分をご請求する場合があります。</li>
+      <li data-i18n="n3">制作物の性質上、納品後の返品・返金はお受けしておりません。</li>
+      <li data-i18n="n4">くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をご確認ください。</li>
+    </ul>
+  </div>
+
+  <label class="agree"><input type="checkbox" id="ok"><span data-i18n="agree">ご依頼の流れと、特定商取引法に基づく表記を読み、内容に同意します。</span></label>
+  <a class="go" id="go" href="contact.html" aria-disabled="true" data-i18n="go">お問い合わせフォームへ進む</a>
+  <p class="note" id="hint" data-i18n="hint">上のチェックを入れると進めます。</p>
+</main>
+<footer>© 2026 やくたたずざき</footer>
+<script>
+(function(){
+  var l='ja'; try{l=localStorage.getItem('zk-lang')||'ja';}catch(e){}
+  var T={"back": {"en": "← Back to top", "zh": "← 返回首页", "ko": "← 처음으로"}, "refnote": {"en": "This is a reference translation. The Japanese version takes precedence.", "zh": "本页为参考译文，以日文版本为准。", "ko": "이 페이지는 참고용 번역입니다. 일본어판이 우선합니다."}, "_title": {"en": "How to Request | Yakutatazuzaki", "zh": "委托流程｜やくたたずざき", "ko": "의뢰 흐름｜やくたたずざき"}, "h1": {"en": "How to Request", "zh": "委托流程", "ko": "의뢰 흐름"}, "lead": {"en": "Here is how a commission works, from first inquiry to delivery. Please read it before contacting me.", "zh": "以下是从咨询到交付的流程。联系之前请先阅读。", "ko": "문의부터 납품까지의 흐름입니다. 문의하시기 전에 읽어 주세요."}, "s1h": {"en": "Inquiry", "zh": "咨询", "ko": "상담"}, "s1p": {"en": "Tell me what you'd like through the contact form.", "zh": "请通过联系表单告诉我您的需求。", "ko": "문의 양식으로 원하시는 내용을 알려 주세요."}, "s2h": {"en": "Hearing", "zh": "确认需求", "ko": "내용 확인"}, "s2p": {"en": "We confirm the details, deadline and budget by email.", "zh": "通过邮件确认内容、交期和预算。", "ko": "메일로 내용·납기·예산을 확인합니다."}, "s3h": {"en": "Quote", "zh": "报价", "ko": "견적"}, "s3p": {"en": "I send a quote with the price and delivery date.", "zh": "我会发送包含金额和交期的报价。", "ko": "금액과 납기를 적은 견적을 보내 드립니다."}, "s4h": {"en": "Order & Payment", "zh": "确定委托·付款", "ko": "의뢰 확정·결제"}, "s4p": {"en": "If you accept the quote, please pay in advance by bank transfer.", "zh": "同意报价后，请以银行转账方式预付。", "ko": "견적에 동의하시면 은행 송금으로 선불 결제해 주세요."}, "s5h": {"en": "Production", "zh": "制作", "ko": "제작"}, "s5p": {"en": "I share roughs and progress along the way so you can request changes.", "zh": "制作中会分享草图和进度，您可以提出修改。", "ko": "러프와 진행 상황을 공유하며 수정 요청을 받습니다."}, "s6h": {"en": "Delivery", "zh": "交付", "ko": "납품"}, "s6p": {"en": "The finished work is delivered as data on the agreed date.", "zh": "在约定日期以数据形式交付成品。", "ko": "약속한 날짜에 데이터로 납품합니다."}, "nh": {"en": "Please note", "zh": "注意事项", "ko": "주의 사항"}, "n1": {"en": "Payment is in advance by bank transfer. Transfer fees are paid by the client.", "zh": "付款方式为银行转账预付，转账手续费由客户承担。", "ko": "결제는 은행 송금 선불이며, 송금 수수료는 고객 부담입니다."}, "n2": {"en": "If you cancel after work has started, I may charge for the work done so far.", "zh": "开始制作后取消的，可能会收取已完成部分的费用。", "ko": "제작 착수 후 취소하시면 그때까지의 작업분을 청구할 수 있습니다."}, "n3": {"en": "Due to the nature of the work, returns and refunds are not accepted after delivery.", "zh": "由于作品性质，交付后不接受退货或退款。", "ko": "작품 특성상 납품 후 반품·환불은 받지 않습니다."}, "n4": {"en": "For details, please see the <a href=\"tokushoho.html\">Legal Notice</a>.", "zh": "详情请参阅<a href=\"tokushoho.html\">特定商业交易法相关说明</a>。", "ko": "자세한 내용은 <a href=\"tokushoho.html\">특정상거래법에 따른 표기</a>를 확인해 주세요."}, "agree": {"en": "I have read the request process and the Legal Notice, and I agree to them.", "zh": "我已阅读委托流程和特定商业交易法相关说明，并同意其内容。", "ko": "의뢰 흐름과 특정상거래법에 따른 표기를 읽었으며 내용에 동의합니다."}, "go": {"en": "Go to the contact form", "zh": "前往联系表单", "ko": "문의 양식으로"}, "hint": {"en": "Check the box above to continue.", "zh": "勾选上方后即可继续。", "ko": "위에 체크하면 진행할 수 있습니다."}};
+  if(l!=='ja'){
+    var els=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<els.length;i++){var t=T[els[i].getAttribute('data-i18n')]; if(t&&t[l]!==undefined)els[i].innerHTML=t[l];}
+    var rn=document.querySelector('.refnote'); if(rn)rn.style.display='block';
+    document.documentElement.lang=l; if(T._title[l])document.title=T._title[l];
+  }
+  var ok=document.getElementById('ok'),go=document.getElementById('go'),hint=document.getElementById('hint');
+  function upd(){go.setAttribute('aria-disabled',ok.checked?'false':'true');hint.style.visibility=ok.checked?'hidden':'visible';}
+  ok.addEventListener('change',upd); upd();
+})();
+</script>
+</body>
+</html>
