@@ -145,6 +145,11 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-info a,.zk-info span{color:#ddd;line-height:1.6}
 .zk-info a:hover{color:#e0457b}
 @media(max-width:700px){.zk-info li{flex-direction:column;gap:4px}}
+.zk-info li:nth-child(n+4){display:none}
+.zk-info.open li{display:flex}
+.zk-info-more{text-align:center;margin:26px 0 0}
+.zk-info-more button{display:inline-block;padding:10px 32px;border:1px solid #e0457b;border-radius:999px;background:transparent;color:#e0457b;font:inherit;font-weight:bold;letter-spacing:.18em;cursor:pointer;transition:background .2s,color .2s}
+.zk-info-more button:hover{background:#e0457b;color:#fff}
 /* スタジオウラガミ：ロゴが左から書き出されるように現れる */
 .zk-ura-logo{max-width:760px;margin:8px auto 40px;text-align:center}
 .zk-ura-logo img{width:100%;height:auto;display:block;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
@@ -238,7 +243,13 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
   <li><time datetime="2026-12-03">2026.12.03</time><a href="anime-method/" data-i18n="n2">「AIでアニメを作る方法」のページを公開しました</a></li>
   <li><time datetime="2026-12-03">2026.12.03</time><a href="#illust" data-i18n="n3">イラスト「踏切」を公開しました</a></li>
   <li><time datetime="2026-11-25">2026.11.25</time><span data-i18n="n4">サイトを開設しました</span></li>
-</ul></section>
+</ul><p class="zk-info-more"><button type="button" id="zk-info-more" aria-expanded="false" aria-controls="info">MORE</button></p>
+<script>
+(function(){var sec=document.getElementById('info'),b=document.getElementById('zk-info-more');if(!sec||!b)return;
+if(sec.querySelectorAll('li').length<=3){b.parentNode.style.display='none';return}
+b.addEventListener('click',function(){var o=sec.classList.toggle('open');b.textContent=o?'CLOSE':'MORE';b.setAttribute('aria-expanded',o?'true':'false');
+if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
+</script></section>
 
 <section class="zk-sec" id="uragami" aria-label="スタジオウラガミ"><div class="zk-ura">
   <div class="zk-ura-logo" id="zk-ura-logo"><img src="uragami/logo-color.png" alt="STUDIO ウラガミ"><p class="zk-ura-genre" data-i18n="ura_genre">イラスト・アニメ・マンガ</p></div>
