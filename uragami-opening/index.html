@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイトルロゴアニメーション（スタジオウラガミ）｜やくたたずざき</title>
+<meta name="description" content="「スタジオウラガミ」のタイトルロゴアニメーション。机の上の会議資料が風でめくれて、裏にロゴが現れます。AI（Claude）とBlenderで作りました。">
+<meta property="og:title" content="タイトルロゴアニメーション（スタジオウラガミ）｜やくたたずざき">
+<meta property="og:image" content="https://ykttzzk-stack.github.io/uragami-opening/thumb.jpg">
+<style>
+  :root {
+    --bg: #2b2b2f;
+    --panel: #3a3a3f;
+    --text: #eee;
+    --muted: #aaa;
+    --accent: #e0457b;
+    --line: #444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.8;
+  }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+  .studio { font-size: 22px; font-weight: bold; color: var(--text); text-decoration: none; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  h1 {
+    border-left: 6px solid var(--accent); padding-left: 12px;
+    font-size: clamp(24px, 4.6vw, 36px);
+    margin: 48px 0 8px;
+    letter-spacing: .05em;
+  }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  section { border-top: 1px solid var(--line); padding: 36px 0; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  h2 .no { color: var(--accent); font-family: monospace; margin-right: 10px; }
+  p { margin: 0 0 16px; }
+  .video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 6px; }
+  .cap { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .ver { list-style: none; padding: 0; margin: 16px 0 0; }
+  .ver li { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .ver b { color: var(--accent); font-family: monospace; flex: 0 0 64px; }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 13px; color: var(--muted); }
+  .credit { font-size: 13px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; padding: 40px 20px 60px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <a class="studio" href="../">やくたたずざき</a>
+  <a class="back" href="../#anime">← 戻る</a>
+</header>
+<main>
+  <h1>タイトルロゴアニメーション<br>（スタジオウラガミ）</h1>
+  <p class="lead">机の上の会議資料が、そよ風でふわっとめくれる。<br>裏返ると、そこには「スタジオウラガミ」。表では働きながら、裏では創作する――そんな名前の由来をそのまま映像にしました。</p>
+
+  <section>
+    <video class="video" src="final.mp4" poster="thumb.jpg" controls autoplay muted playsinline preload="auto"></video>
+    <p class="cap">完成版（音つき：再生バーのスピーカーで音を出せます）</p>
+  </section>
+
+  <section>
+    <h2><span class="no">01</span>作り直してきたところ</h2>
+    <p>AIと会話しながら、「ここが不自然」「もっとこうしたい」を言葉で伝えて、何度も作り直しました。</p>
+    <ul class="ver">
+      <li><b>紙</b><span>最初は板のように回っていた紙を、細かいメッシュに分けて、角からしなってめくれるように。厚さも0.03mmまで薄く</span></li>
+      <li><b>中身</b><span>表に書く書類を何度か変えて、デフォルメした「会議資料」に決定</span></li>
+      <li><b>動き</b><span>手でめくる案をやめて、風でめくれる形に。途中で机から離れて、ふわっと着地</span></li>
+      <li><b>締め</b><span>カメラが紙に寄りきったところで、ぴったり重なる2Dのロゴ画像に切り替え</span></li>
+      <li><b>音</b><span>合成音から、本物の紙の録音へ。最後は「ててーん」と上がる音で締め</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="no">02</span>使っているもの</h2>
+    <p>Blenderの操作は、AIのClaude（クロード）がプログラムで行っています。こちらは見て、注文をつけるだけ。最後の「ててーん」と風の音もプログラムで作りました。</p>
+    <div class="tools">
+      <span class="tag">Claude Opus</span>
+      <span class="tag">Blender</span>
+      <span class="tag">ロゴ：Inkscape</span>
+    </div>
+    <p class="credit" style="margin-top:18px">紙の音：「Book Flip Sounds」Voltiment555（OpenGameArt.org／CC0）</p>
+  </section>
+</main>
+<footer>
+  © やくたたずざき
+</footer>
+</body>
+</html>
