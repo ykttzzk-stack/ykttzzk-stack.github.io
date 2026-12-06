@@ -205,8 +205,8 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 .zk-sub{font-size:15px;color:#bbb;font-weight:bold;margin:0 0 12px;padding-left:10px;border-left:3px solid #666}
 .zk-slide .zk-stamp{position:absolute;left:auto;bottom:auto;width:auto;height:auto;z-index:5;right:4%;top:7%;transform:rotate(-10deg);font-weight:900;font-size:clamp(11px,1.8vw,20px);letter-spacing:.06em;color:#fff;padding:2px 10px;border:2px solid #fff;border-radius:6px;background:#0005;text-shadow:0 0 4px #0008;pointer-events:none;white-space:nowrap;line-height:1.4}
 .zk-cta-soon{position:relative}
-.zk-stamp-s{position:absolute;right:-10px;top:-11px;transform:rotate(-10deg);font-size:10px;font-weight:900;letter-spacing:.05em;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 5px;background:#0005;line-height:1.5;white-space:nowrap;pointer-events:none}
-.zk-stamp-f{position:absolute;right:-6px;top:-4px;transform:rotate(-12deg);font-size:10px;font-weight:900;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 5px;background:#000a;white-space:nowrap;pointer-events:none;z-index:2;line-height:1.5}
+.zk-stamp-s{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);font-size:12px;font-weight:900;letter-spacing:.05em;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 6px;background:#0007;text-shadow:0 0 3px #000a;line-height:1.5;white-space:nowrap;pointer-events:none}
+.zk-stamp-f{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-16deg);font-size:13px;font-weight:900;letter-spacing:.04em;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 6px;background:#0007;text-shadow:0 0 3px #000a;white-space:nowrap;pointer-events:none;z-index:2;line-height:1.5}
 </style>
 </head>
 <body>
@@ -306,7 +306,12 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
 <section class="zk-sec" id="works"><h2 data-i18n="manga">マンガ</h2><div class="zk-grid">
   <a class="zk-card" href="#works"><img src="nakamura_hyoushi.jpg" alt="陰キャ少女ナカムラ"><span>陰キャ少女ナカムラ</span></a>
   <a class="zk-card" href="#works"><img src="hottoke_hyoushi.png" alt="ほっとけPancake!"><span>ほっとけPancake!</span></a>
-</div></section>
+</div>
+  <div class="zk-paid" aria-disabled="true">
+    <h3><span data-i18n="mp_h">マンガ 有料版</span><span class="tag" data-i18n="pd_tag">有料</span></h3>
+    <p style="margin:0;color:#bbb" data-i18n="mp_p">1話は無料で。続きやおまけページを読める有料版を準備中です。</p>
+    <span class="zk-btn" style="margin-top:14px">Coming soon</span>
+  </div></section>
 
 <section class="zk-sec zk-about" id="about"><img src="tenshi.png" alt="やくたたずざき"><div>
   <h2 data-i18n="about_h">自己紹介</h2>
@@ -314,8 +319,8 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
 </div></section>
 
 <section class="zk-sec" id="plans"><h2 data-i18n="plans_h">ご依頼プラン</h2><div class="zk-plans">
-  <div class="zk-plan"><h3 data-i18n="p1_h">イラスト制作</h3><p data-i18n="p1_p">アイコン、立ち絵、挿絵など</p><p class="zk-price" data-i18n="price">受付開始まで、もう少々お待ちください</p><span class="zk-btn" style="opacity:.55;cursor:default" data-i18n="consult">Coming soon</span></div>
-  <div class="zk-plan"><h3 data-i18n="p2_h">Webサイト制作</h3><p data-i18n="p2_p">個人・小規模事業向けのサイト制作</p><p class="zk-price" data-i18n="price">受付開始まで、もう少々お待ちください</p><span class="zk-btn" style="opacity:.55;cursor:default" data-i18n="consult">Coming soon</span></div>
+  <div class="zk-plan"><h3 data-i18n="p1_h">イラスト制作</h3><p data-i18n="p1_p">アイコン、立ち絵、挿絵など</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn zk-cta-soon" href="#plans"><span data-i18n="consult">相談する</span><span class="zk-stamp-s">Coming soon</span></a></div>
+  <div class="zk-plan"><h3 data-i18n="p2_h">Webサイト制作</h3><p data-i18n="p2_p">個人・小規模事業向けのサイト制作</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn zk-cta-soon" href="#plans"><span data-i18n="consult">相談する</span><span class="zk-stamp-s">Coming soon</span></a></div>
 </div></section>
 
 <section class="zk-sec zk-sns" id="sns"><h2 data-i18n="sns">SNS</h2><div class="zk-sns-grid">
@@ -439,6 +444,8 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     ai_h:{en:"How I Make Animation with AI",zh:"用AI制作动画的方法",ko:"AI로 애니메이션을 만드는 방법"},
     ai_p:{en:"A hand animation made with AI from two rough sketches. A paid how-to guide is coming soon.",zh:"用AI将两张手绘草图做成的手部动画。制作方法的详细解说将作为付费内容推出，敬请期待。",ko:"손으로 그린 러프 2장으로 AI를 활용해 만든 손 애니메이션. 제작 방법 해설은 유료 콘텐츠로 준비 중입니다."},
     an_sub:{en:"Logos, ads & more",zh:"标志·广告等",ko:"로고·CM 등"},
+    mp_h:{en:"Manga: Paid Edition",zh:"漫画 付费版",ko:"만화 유료판"},
+    mp_p:{en:"Episode 1 is free. A paid edition with the next chapters and bonus pages is in the works.",zh:"第1话免费阅读。可阅读后续章节和附赠页面的付费版正在准备中。",ko:"1화는 무료. 이어지는 이야기와 보너스 페이지를 볼 수 있는 유료판을 준비 중입니다."},
     pd_h:{en:"How the Animations Are Made",zh:"动画制作方法",ko:"애니메이션 제작 방법"},
     pd_tag:{en:"Paid",zh:"付费",ko:"유료"},
     pd_p:{en:"A paid guide to how the animations shown here are made is in the works.",zh:"介绍这里展示的动画是如何制作的付费内容正在准备中。",ko:"여기서 소개하는 애니메이션을 어떻게 만드는지 정리한 유료 콘텐츠를 준비 중입니다."},
@@ -454,8 +461,8 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     p1_p:{en:"Icons, character art, spot illustrations and more",zh:"头像、立绘、插图等",ko:"아이콘, 캐릭터 일러스트, 삽화 등"},
     p2_h:{en:"Website Production",zh:"网站制作",ko:"웹사이트 제작"},
     p2_p:{en:"Websites for individuals and small businesses",zh:"面向个人及小型企业的网站制作",ko:"개인·소규모 사업자를 위한 사이트 제작"},
-    price:{en:"Opening soon. Please wait a little longer.",zh:"即将开始受理，敬请稍候。",ko:"접수 개시까지 조금만 기다려 주세요."},
-    consult:{en:"Coming soon",zh:"Coming soon",ko:"Coming soon"},
+    price:{en:"Price: upon request",zh:"费用：面议",ko:"요금: 상담 후 결정"},
+    consult:{en:"Inquire",zh:"咨询",ko:"상담하기"},
     f_works:{en:"Works",zh:"作品",ko:"작품"},
     f_req:{en:"Commissions",zh:"委托",ko:"의뢰"},
     f_about_work:{en:"About Commissions",zh:"关于委托",ko:"의뢰 안내"},
