@@ -203,6 +203,10 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 .zk-paid ul{margin:8px 0 16px;padding-left:1.3em;color:#bbb;line-height:1.8}
 .zk-paid .zk-btn{background:#666;cursor:not-allowed}
 .zk-sub{font-size:15px;color:#bbb;font-weight:bold;margin:0 0 12px;padding-left:10px;border-left:3px solid #666}
+.zk-slide .zk-stamp{position:absolute;left:auto;bottom:auto;width:auto;height:auto;z-index:5;right:4%;top:7%;transform:rotate(-10deg);font-weight:900;font-size:clamp(11px,1.8vw,20px);letter-spacing:.06em;color:#fff;padding:2px 10px;border:2px solid #fff;border-radius:6px;background:#0005;text-shadow:0 0 4px #0008;pointer-events:none;white-space:nowrap;line-height:1.4}
+.zk-cta-soon{position:relative}
+.zk-stamp-s{position:absolute;right:-10px;top:-11px;transform:rotate(-10deg);font-size:10px;font-weight:900;letter-spacing:.05em;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 5px;background:#0005;line-height:1.5;white-space:nowrap;pointer-events:none}
+.zk-stamp-f{position:absolute;right:-6px;top:-4px;transform:rotate(-12deg);font-size:10px;font-weight:900;color:#fff;border:1.5px solid #fff;border-radius:4px;padding:0 5px;background:#000a;white-space:nowrap;pointer-events:none;z-index:2;line-height:1.5}
 </style>
 </head>
 <body>
@@ -229,16 +233,16 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 <header class="zk-head">
   <a class="zk-logo" href="#zk-top"><img src="logo-white.png" alt="やくたたずざき"></a>
   <nav class="zk-nav"><a href="#uragami" data-i18n="ura">スタジオウラガミ</a><a href="#illust" data-i18n="illust">イラスト</a><a href="#anime" data-i18n="anime">アニメ</a><a href="#works" data-i18n="manga">マンガ</a><a href="#about" data-i18n="about">自己紹介</a><a href="#plans" data-i18n="work">お仕事</a><a href="#sns" data-i18n="sns">SNS</a></nav>
-  <a class="zk-cta" href="#plans" data-i18n="cta">お仕事：Coming soon</a>
+  <a class="zk-cta zk-cta-soon" href="#plans"><span data-i18n="cta">お仕事を依頼する</span><span class="zk-stamp-s">Coming soon</span></a>
 </header>
-<a class="zk-fab show" id="zk-fab" href="#plans" data-i18n="fab">お仕事<br>ご相談<br>Coming<br>soon</a>
+<a class="zk-fab show" id="zk-fab" href="#plans"><span data-i18n="fab">お仕事<br>その他<br>ご相談は<br>こちら</span><span class="zk-stamp-f">Coming soon</span></a>
 
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer zk-illust" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><div class="ly-ttl" data-i18n="b_illust">イラスト</div><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
   <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメ"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_anime">アニメ</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
   <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="マンガ"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_manga">マンガ</div><div class="ly-sub">Original Manga</div></a>
-  <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">Coming<br>soon</div><div class="ly-sub">Request &amp; Commission</div></a>
+  <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><span class="zk-stamp">Coming soon</span><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
 
@@ -427,11 +431,11 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     about:{en:"About",zh:"自我介绍",ko:"자기소개"},
     work:{en:"Commissions",zh:"委托",ko:"의뢰"},
     sns:{en:"SNS",zh:"社交媒体",ko:"SNS"},
-    cta:{en:"Commissions: Coming soon",zh:"委托：Coming soon",ko:"의뢰: Coming soon"},
+    cta:{en:"Request a Commission",zh:"委托创作",ko:"작업 의뢰하기"},
     b_manga:{en:"Manga",zh:"漫画",ko:"만화"},
     b_illust:{en:"Illustration",zh:"插画",ko:"일러스트"},
     b_anime:{en:"Animation",zh:"动画",ko:"애니메이션"},
-    b_work:{en:"Coming<br>soon",zh:"Coming<br>soon",ko:"Coming<br>soon"},
+    b_work:{en:"Open for<br>Requests",zh:"接受<br>委托",ko:"의뢰<br>접수 중"},
     ai_h:{en:"How I Make Animation with AI",zh:"用AI制作动画的方法",ko:"AI로 애니메이션을 만드는 방법"},
     ai_p:{en:"A hand animation made with AI from two rough sketches. A paid how-to guide is coming soon.",zh:"用AI将两张手绘草图做成的手部动画。制作方法的详细解说将作为付费内容推出，敬请期待。",ko:"손으로 그린 러프 2장으로 AI를 활용해 만든 손 애니메이션. 제작 방법 해설은 유료 콘텐츠로 준비 중입니다."},
     an_sub:{en:"Logos, ads & more",zh:"标志·广告等",ko:"로고·CM 등"},
@@ -457,7 +461,7 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     f_about_work:{en:"About Commissions",zh:"关于委托",ko:"의뢰 안내"},
     contact:{en:"Contact (Coming soon)",zh:"联系我们（Coming soon）",ko:"문의 (Coming soon)"},
     f_site:{en:"About This Site",zh:"关于本站",ko:"사이트 정보"},
-    fab:{en:"Requests<br>Coming<br>soon",zh:"委托<br>Coming<br>soon",ko:"의뢰<br>Coming<br>soon"},
+    fab:{en:"Work &amp;<br>other<br>inquiries",zh:"工作委托<br>及其他<br>咨询",ko:"작업 의뢰<br>및 기타<br>문의"},
     privacy:{en:"Privacy Policy",zh:"隐私政策",ko:"개인정보 처리방침"},
     tokusho:{en:"Legal Notice (Specified Commercial Transactions Act)",zh:"特定商业交易法相关说明",ko:"특정상거래법에 따른 표기"}
   };
