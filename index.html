@@ -99,7 +99,7 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 .zk-more{color:#e0457b;font-weight:bold}
 .zk-about{display:flex;gap:32px;align-items:center}
 .zk-about img{width:220px;max-width:40%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
-.zk-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.zk-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .zk-plan{background:#3a3a3f;border:1px solid #4a4a50;border-radius:8px;padding:24px}
 .zk-plan h3{margin:0 0 8px}
 .zk-price{color:#e0457b;font-weight:bold}
@@ -321,6 +321,7 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
 <section class="zk-sec" id="plans"><h2 data-i18n="plans_h">ご依頼プラン</h2><div class="zk-plans">
   <div class="zk-plan"><h3 data-i18n="p1_h">イラスト制作</h3><p data-i18n="p1_p">アイコン、立ち絵、挿絵など</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn zk-cta-soon" href="#plans"><span data-i18n="consult">相談する</span><span class="zk-stamp-s">Coming soon</span></a></div>
   <div class="zk-plan"><h3 data-i18n="p2_h">Webサイト制作</h3><p data-i18n="p2_p">個人・小規模事業向けのサイト制作</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn zk-cta-soon" href="#plans"><span data-i18n="consult">相談する</span><span class="zk-stamp-s">Coming soon</span></a></div>
+  <div class="zk-plan"><h3 data-i18n="p3_h">ロゴムービー・CM制作</h3><p data-i18n="p3_p">ロゴが動くオープニング映像、短いCM動画など</p><p class="zk-price" data-i18n="price">料金：要相談</p><a class="zk-btn zk-cta-soon" href="#plans"><span data-i18n="consult">相談する</span><span class="zk-stamp-s">Coming soon</span></a></div>
 </div></section>
 
 <section class="zk-sec zk-sns" id="sns"><h2 data-i18n="sns">SNS</h2><div class="zk-sns-grid">
@@ -459,6 +460,8 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     plans_h:{en:"Commission Plans",zh:"委托方案",ko:"의뢰 플랜"},
     p1_h:{en:"Illustration",zh:"插画创作",ko:"일러스트 제작"},
     p1_p:{en:"Icons, character art, spot illustrations and more",zh:"头像、立绘、插图等",ko:"아이콘, 캐릭터 일러스트, 삽화 등"},
+    p3_h:{en:"Logo Movies & Short Ads",zh:"标志动画·广告视频制作",ko:"로고 무비·CM 제작"},
+    p3_p:{en:"Animated logo openings, short promotional videos, and more",zh:"标志动态片头、短广告视频等",ko:"로고가 움직이는 오프닝 영상, 짧은 CM 영상 등"},
     p2_h:{en:"Website Production",zh:"网站制作",ko:"웹사이트 제작"},
     p2_p:{en:"Websites for individuals and small businesses",zh:"面向个人及小型企业的网站制作",ko:"개인·소규모 사업자를 위한 사이트 제작"},
     price:{en:"Price: upon request",zh:"费用：面议",ko:"요금: 상담 후 결정"},
