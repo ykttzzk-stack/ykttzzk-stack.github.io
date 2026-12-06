@@ -198,6 +198,10 @@ html[lang=ko] .zk-layer .ly-ttl{font-family:"Noto Sans KR",sans-serif}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.zk-track{transform:none}}
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{letter-spacing:.06em}
+.zk-paid{margin-top:16px;background:#333338;border:1px dashed #666;border-radius:8px;padding:22px 24px;opacity:.72}
+.zk-paid h3{margin:0 0 6px;font-size:20px}.zk-paid .tag{display:inline-block;font-size:11px;background:#555;color:#ddd;border-radius:4px;padding:1px 8px;margin-left:8px;vertical-align:3px}
+.zk-paid ul{margin:8px 0 16px;padding-left:1.3em;color:#bbb;line-height:1.8}
+.zk-paid .zk-btn{background:#666;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -280,6 +284,17 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     <img src="logo-motion/poster.jpg" alt="地面に突き刺さった金属の「やくたたずざき」の文字">
     <div><h3 data-i18n="lm_h">タイトルロゴアニメーション</h3><p data-i18n="lm_p">「やくたたずざき」の文字が荒れた大地に突き刺さるロゴアニメーションを、AIで作りました。ver.0から完成までの変遷も見られます。</p><span class="zk-more" data-i18n="watch">動画を見る →</span></div>
   </a>
+  <div class="zk-paid" aria-disabled="true">
+    <h3><span data-i18n="pd_h">アニメの作り方</span><span class="tag" data-i18n="pd_tag">有料</span></h3>
+    <p style="margin:0;color:#bbb" data-i18n="pd_p">ここで紹介しているアニメを、どうやって作っているのか。その手順をまとめた有料コンテンツを準備中です。</p>
+    <ul>
+      <li data-i18n="pd_1">AIとソフトの連携の仕方</li>
+      <li data-i18n="pd_2">生成の仕方</li>
+      <li data-i18n="pd_3">プロンプトの投げ方</li>
+      <li data-i18n="pd_4">完成までの制作過程</li>
+    </ul>
+    <span class="zk-btn">Coming soon</span>
+  </div>
 </section>
 
 <section class="zk-sec" id="works"><h2 data-i18n="manga">マンガ</h2><div class="zk-grid">
@@ -417,6 +432,13 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     b_work:{en:"Coming<br>soon",zh:"Coming<br>soon",ko:"Coming<br>soon"},
     ai_h:{en:"How I Make Animation with AI",zh:"用AI制作动画的方法",ko:"AI로 애니메이션을 만드는 방법"},
     ai_p:{en:"A hand animation made with AI from two rough sketches. A paid how-to guide is coming soon.",zh:"用AI将两张手绘草图做成的手部动画。制作方法的详细解说将作为付费内容推出，敬请期待。",ko:"손으로 그린 러프 2장으로 AI를 활용해 만든 손 애니메이션. 제작 방법 해설은 유료 콘텐츠로 준비 중입니다."},
+    pd_h:{en:"How the Animations Are Made",zh:"动画制作方法",ko:"애니메이션 제작 방법"},
+    pd_tag:{en:"Paid",zh:"付费",ko:"유료"},
+    pd_p:{en:"A paid guide to how the animations shown here are made is in the works.",zh:"介绍这里展示的动画是如何制作的付费内容正在准备中。",ko:"여기서 소개하는 애니메이션을 어떻게 만드는지 정리한 유료 콘텐츠를 준비 중입니다."},
+    pd_1:{en:"Connecting AI with the software",zh:"AI与软件的联动方法",ko:"AI와 소프트웨어 연동 방법"},
+    pd_2:{en:"How to generate",zh:"生成方法",ko:"생성 방법"},
+    pd_3:{en:"How to write prompts",zh:"提示词的写法",ko:"프롬프트 작성법"},
+    pd_4:{en:"The production process, start to finish",zh:"从开始到完成的制作过程",ko:"완성까지의 제작 과정"},
     more:{en:"Take a look →",zh:"去看看 →",ko:"보러 가기 →"},
     about_h:{en:"About Me",zh:"自我介绍",ko:"자기소개"},
     about_p:{en:"I'm ykttzzk (Yakutatazuzaki), a creator making manga, animation, illustrations, and websites. I mainly draw surreal gag manga, and I also share my work on YouTube and Instagram.",zh:"我是“やくたたずざき”，一名从事漫画、动画、插画以及网站制作的创作者。以超现实搞笑漫画为主，也在YouTube和Instagram上发布作品。",ko:"만화·애니메이션·일러스트, 그리고 웹사이트 제작을 하는 크리에이터 ‘やくたたずざき(야쿠타타즈자키)’입니다. 초현실 개그 만화를 중심으로 YouTube와 Instagram에서도 활동하고 있습니다."},
