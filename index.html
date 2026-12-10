@@ -76,8 +76,8 @@ html[lang=en] .zk-illust .ly-ttl{font-size:6.6cqw;top:36%}
 .zk-manga:hover .ly-c{transform:translateX(4%) scale(1.03)}
 .zk-manga:hover .ly-ghost{transform:translateX(-4%) scale(1.04)}
 .zk-manga:hover .ly-ttl,.zk-manga:hover .ly-sub{transform:translate(-2cqw,-1.5cqw)}
-.zk-ani .ly-bg{transform:scale(1.09)}
-.zk-ani:hover .ly-bg{transform:translateX(3%) scale(1.15)}
+.zk-ani .ly-bg{inset:-4%;width:108%;height:108%;object-fit:cover;transform:scale(1.04)}
+.zk-ani:hover .ly-bg{transform:translateX(3%) scale(1.10)}
 .zk-ani:hover .ly-c{transform:translateX(-4%) scale(1.03)}
 .zk-ani:hover .ly-ttl,.zk-ani:hover .ly-sub{transform:translate(1.5cqw,1cqw)}
 .zk-work:hover .ly-c{transform:translateY(2%) scale(1.05)}
@@ -313,17 +313,6 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     <img src="logo-motion/poster.jpg" alt="地面に突き刺さった金属の「やくたたずざき」の文字">
     <div><h3 data-i18n="lm_h">タイトルロゴアニメーション</h3><p data-i18n="lm_p">「やくたたずざき」の文字が荒れた大地に突き刺さるロゴアニメーションを、AIで作りました。ver.0から完成までの変遷も見られます。</p><span class="zk-more" data-i18n="watch">動画を見る →</span></div>
   </a>
-  <div class="zk-paid" aria-disabled="true">
-    <h3><span data-i18n="pd_h">アニメの作り方</span><span class="tag" data-i18n="pd_tag">有料</span></h3>
-    <p style="margin:0;color:#bbb" data-i18n="pd_p">ここで紹介しているアニメを、どうやって作っているのか。その手順をまとめた有料コンテンツを準備中です。</p>
-    <ul>
-      <li data-i18n="pd_1">AIとソフトの連携の仕方</li>
-      <li data-i18n="pd_2">生成の仕方</li>
-      <li data-i18n="pd_3">プロンプトの投げ方</li>
-      <li data-i18n="pd_4">完成までの制作過程</li>
-    </ul>
-    <span class="zk-btn">Coming soon</span>
-  </div>
 </section>
 
 <section class="zk-sec" id="works"><h2 data-i18n="manga">マンガ</h2><div class="zk-grid">
@@ -482,13 +471,7 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
     an_sub:{en:"Logo movies & more",zh:"标志动画等",ko:"로고 무비 등"},
     mp_h:{en:"Manga: Paid Edition",zh:"漫画 付费版",ko:"만화 유료판"},
     mp_p:{en:"Episode 1 is free. A paid edition with the next chapters and bonus pages is in the works.",zh:"第1话免费阅读。可阅读后续章节和附赠页面的付费版正在准备中。",ko:"1화는 무료. 이어지는 이야기와 보너스 페이지를 볼 수 있는 유료판을 준비 중입니다."},
-    pd_h:{en:"How the Animations Are Made",zh:"动画制作方法",ko:"애니메이션 제작 방법"},
     pd_tag:{en:"Paid",zh:"付费",ko:"유료"},
-    pd_p:{en:"A paid guide to how the animations shown here are made is in the works.",zh:"介绍这里展示的动画是如何制作的付费内容正在准备中。",ko:"여기서 소개하는 애니메이션을 어떻게 만드는지 정리한 유료 콘텐츠를 준비 중입니다."},
-    pd_1:{en:"Connecting AI with the software",zh:"AI与软件的联动方法",ko:"AI와 소프트웨어 연동 방법"},
-    pd_2:{en:"How to generate",zh:"生成方法",ko:"생성 방법"},
-    pd_3:{en:"How to write prompts",zh:"提示词的写法",ko:"프롬프트 작성법"},
-    pd_4:{en:"The production process, start to finish",zh:"从开始到完成的制作过程",ko:"완성까지의 제작 과정"},
     more:{en:"Take a look →",zh:"去看看 →",ko:"보러 가기 →"},
     about_h:{en:"About Me",zh:"自我介绍",ko:"자기소개"},
     about_p:{en:"I'm ykttzzk (Yakutatazuzaki), a creator making manga, animation, illustrations, and websites. I mainly draw surreal gag manga, and I also share my work on YouTube and Instagram.",zh:"我是“やくたたずざき”，一名从事漫画、动画、插画以及网站制作的创作者。以超现实搞笑漫画为主，也在YouTube和Instagram上发布作品。",ko:"만화·애니메이션·일러스트, 그리고 웹사이트 제작을 하는 크리에이터 ‘やくたたずざき(야쿠타타즈자키)’입니다. 초현실 개그 만화를 중심으로 YouTube와 Instagram에서도 활동하고 있습니다."},
