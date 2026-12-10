@@ -37,6 +37,7 @@ html,body{margin:0;background:#2b2b2f}
 .zk-track{display:flex;gap:16px;width:max-content;will-change:transform;transform:translateX(100vw)}
 .zk-slide{position:relative;flex:0 0 auto;width:min(58vw,760px);aspect-ratio:16/9;display:block;border-radius:8px;overflow:hidden;background:#111}
 .zk-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;pointer-events:none;-webkit-user-drag:none}
+.zk-slide video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .zk-slide span{position:absolute;left:5%;bottom:8%;font-size:clamp(20px,3.5vw,40px);font-weight:bold;color:#fff;text-shadow:0 0 10px #000}
 .zk-layer{background:linear-gradient(#96c8ff,#ffffff);container-type:inline-size}
 .zk-layer .ly-sub{position:absolute;left:19%;top:57%;font-size:2.3cqw;letter-spacing:.18em;font-weight:600;color:#222;text-shadow:0 0 6px #fff,0 0 2px #fff;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -240,7 +241,7 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
 <section class="zk-hero" id="zk-hero"><div class="zk-track" id="zk-track">
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer zk-illust" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><div class="ly-ttl" data-i18n="b_illust">イラスト</div><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
-  <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメ"><img class="ly ly-bg" src="anime-banner/bg.webp" alt=""><img class="ly ly-c" src="anime-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_anime">アニメ</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
+  <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメ"><video class="ly ly-bg" src="anime-banner/jump.mp4" poster="anime-banner/jump.jpg" autoplay muted loop playsinline preload="auto" aria-label="ジャンプする緑のバギーの3Dアニメ"></video><div class="ly-ttl" data-i18n="b_anime">アニメ</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
   <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="マンガ"><img class="ly ly-ghost" src="manga-banner/ghost.webp" alt=""><img class="ly ly-c" src="manga-banner/chara.webp" alt="構えるマスクの女の子"><div class="ly-ttl" data-i18n="b_manga">マンガ</div><div class="ly-sub">Original Manga</div></a>
   <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><span class="zk-stamp">Coming soon</span><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
@@ -358,6 +359,7 @@ if(!o)sec.scrollIntoView({behavior:'smooth',block:'start'})})})();
   var track=document.getElementById('zk-track');
   var n=track.children.length;
   track.innerHTML+=track.innerHTML;
+  track.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
   var x=0, speed=0.7, cur=speed, dragging=false, startX=0, startOff=0, moved=0, target=null;
   /* 電車みたいに右の画面外から入ってきて、止まって、ゆっくり動き出す */
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
