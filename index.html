@@ -59,18 +59,12 @@ html[lang=en] .zk-illust .ly-ttl{font-size:6.6cqw;top:36%}
 .zk-manga{background:#150b28}.zk-ani{background:#150b28}.zk-work{background:#aeada8}
 .zk-manga .ly-ttl,.zk-ani .ly-ttl{color:#fff;text-shadow:0 0 1.2cqw #000c}
 .zk-manga .ly-sub,.zk-ani .ly-sub{color:#eee;text-shadow:0 0 6px #000,0 0 2px #000}
-.zk-manga{background:radial-gradient(ellipse at center,#3a2440,#15101a)}
-.zk-manga img.pg{position:absolute;top:50%;width:33cqw;height:auto;aspect-ratio:620/877;object-fit:cover;border-radius:.3cqw;box-shadow:0 .6cqw 1.8cqw #000b;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.zk-manga .pg4{left:1.5%;transform:translateY(-46%) rotate(-7deg)}
-.zk-manga .pg3{left:22.5%;transform:translateY(-50%) rotate(-2.5deg)}
-.zk-manga .pg2{left:44.5%;transform:translateY(-50%) rotate(2.5deg)}
-.zk-manga .pg1{left:65.5%;transform:translateY(-46%) rotate(7deg)}
-.zk-manga:hover .pg4{transform:translate(-5cqw,calc(-46% - 1cqw)) rotate(-11deg) scale(1.04)}
-.zk-manga:hover .pg3{transform:translate(-1.8cqw,calc(-50% - 2.4cqw)) rotate(-4deg) scale(1.04)}
-.zk-manga:hover .pg2{transform:translate(1.8cqw,calc(-50% - 2.4cqw)) rotate(4deg) scale(1.04)}
-.zk-manga:hover .pg1{transform:translate(5cqw,calc(-46% - 1cqw)) rotate(11deg) scale(1.04)}
+.zk-manga{background:#fff}
+.zk-manga img.km{position:absolute;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.zk-manga:hover img.km{transform:translate(var(--dx),var(--dy)) scale(1.1)}
+@media(prefers-reduced-motion:reduce){.zk-manga img.km{transition:none}}
 .zk-manga .ly-ttl{left:5%;top:62%;font-size:11cqw;z-index:3;-webkit-text-stroke:1.6cqw #15101a;paint-order:stroke fill}.zk-manga .ly-sub{left:5.6%;top:86%;z-index:3;background:#15101acc;padding:.3cqw 1.2cqw;border-radius:99px}
-@media(prefers-reduced-motion:reduce){.zk-manga img.pg{transition:none}}
+
 .zk-ani .ly-ttl{right:4%;top:56%;font-size:11cqw}.zk-ani .ly-sub{right:4.4%;left:auto;top:83%}
 .zk-work .ly-ttl{left:4%;top:9%;font-size:8.4cqw;color:#111}.zk-work .ly-sub{left:4.4%;top:43%}
 .zk-manga:hover .ly-c{transform:translateX(4%) scale(1.03)}
@@ -253,7 +247,7 @@ html:not([lang=ja]) .zk-ura-txt .zk-ura-catch,html:not([lang=ja]) .zk-ura-genre{
   <a class="zk-slide zk-layer zk-prof" href="#about" aria-label="やくたたずざき プロフィール"><img class="ly ly-bg" src="profile-banner/bg.webp" alt=""><img class="ly ly-me" src="profile-banner/girl.webp" alt="腕を組む紫髪の女の子"><img class="ly-logo" src="logo-white.png" alt="やくたたずざき"><div class="ly-sub ly-sub-prof">Profile</div></a>
   <a class="zk-slide zk-layer zk-illust" href="#illust" aria-label="イラスト"><img class="ly ly-r" src="illust-banner/fumikiri-r.webp" alt=""><img class="ly ly-girl" src="illust-banner/girl.webp" alt="踏切で振り返る紫髪の女の子"><img class="ly ly-l" src="illust-banner/fumikiri-l.webp" alt=""><div class="ly-ttl" data-i18n="b_illust">イラスト</div><div class="ly-sub">AI × ykttzzk's Illustration</div></a>
   <a class="zk-slide zk-layer zk-ani" href="#anime" aria-label="アニメ"><video class="ly ly-bg" src="anime-banner/loop.mp4" poster="anime-banner/jump.jpg" autoplay muted loop playsinline preload="auto" aria-label="ジャンプ・ドリフト・並走する緑のバギーの3Dアニメ"></video><div class="ly-ttl" data-i18n="b_anime">アニメ</div><div class="ly-sub">AI × ykttzzk's Animation</div></a>
-  <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="マンガ"><img class="pg pg4" src="manga-banner/shinigami4.webp" alt=""><img class="pg pg3" src="manga-banner/shinigami3.webp" alt=""><img class="pg pg2" src="manga-banner/shinigami2.webp" alt=""><img class="pg pg1" src="manga-banner/shinigami1.webp" alt="死神と天使の輪の女の子のマンガ"><div class="ly-ttl" data-i18n="b_manga">マンガ</div><div class="ly-sub">Original Manga</div></a>
+  <a class="zk-slide zk-layer zk-manga" href="#works" aria-label="マンガ"><img class="km" src="manga-banner/koma1A.webp" alt="" style="left:0.00cqw;top:-0.72cqw;width:26.87cqw;height:19.15cqw;--dx:-2.56cqw;--dy:-1.35cqw"><img class="km" src="manga-banner/koma4A.webp" alt="" style="left:26.72cqw;top:-0.72cqw;width:7.87cqw;height:19.15cqw;--dx:-1.36cqw;--dy:-1.35cqw"><img class="km" src="manga-banner/koma2A.webp" alt="" style="left:34.44cqw;top:-0.72cqw;width:38.83cqw;height:19.15cqw;--dx:0.26cqw;--dy:-1.35cqw"><img class="km" src="manga-banner/koma1B.webp" alt="" style="left:73.12cqw;top:-0.72cqw;width:27.03cqw;height:19.15cqw;--dx:2.56cqw;--dy:-1.35cqw"><img class="km" src="manga-banner/koma3A.webp" alt="" style="left:0.00cqw;top:18.29cqw;width:37.13cqw;height:19.12cqw;--dx:-2.21cqw;--dy:-0.02cqw"><img class="km" src="manga-banner/koma4B.webp" alt="" style="left:36.98cqw;top:18.29cqw;width:21.66cqw;height:19.12cqw;--dx:-0.16cqw;--dy:-0.02cqw"><img class="km" src="manga-banner/koma3C.webp" alt="" style="left:58.49cqw;top:18.29cqw;width:41.66cqw;height:19.12cqw;--dx:2.05cqw;--dy:-0.02cqw"><img class="km" src="manga-banner/koma4C.webp" alt="" style="left:0.00cqw;top:37.25cqw;width:49.87cqw;height:19.87cqw;--dx:-1.76cqw;--dy:1.33cqw"><img class="km" src="manga-banner/koma2C.webp" alt="" style="left:49.72cqw;top:37.25cqw;width:26.88cqw;height:19.87cqw;--dx:0.92cqw;--dy:1.33cqw"><img class="km" src="manga-banner/koma2D.webp" alt="" style="left:76.45cqw;top:37.25cqw;width:23.70cqw;height:19.87cqw;--dx:2.68cqw;--dy:1.33cqw"><div class="ly-ttl" data-i18n="b_manga">マンガ</div><div class="ly-sub">Original Manga</div></a>
   <a class="zk-slide zk-layer zk-work" href="#plans" aria-label="お仕事受付中"><img class="ly ly-bg" src="work-banner/bg.webp" alt=""><img class="ly ly-c" src="work-banner/chara.webp" alt="机でペンを持つ紫髪の女の子"><div class="ly-ttl" data-i18n="b_work">お仕事<br>受付中</div><span class="zk-stamp">Coming soon</span><div class="ly-sub">Request &amp; Commission</div></a>
 </div></section>
 <div class="zk-dots" id="zk-dots"></div>
